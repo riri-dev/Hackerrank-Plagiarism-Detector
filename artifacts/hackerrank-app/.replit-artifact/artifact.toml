@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "HackerRank Plagiarism Detection"
+title = "hackerrank-plagiarism-detection-system"
 version = "1.0.0"
 id = "artifacts/hackerrank-app"
 router = "path"
