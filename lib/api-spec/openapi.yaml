@@ -1,22 +1,28 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: HackerRank Plagiarism Detection API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: recruiter
+    description: Recruiter operations
+  - name: student
+    description: Student operations
+  - name: plagiarism
+    description: Plagiarism detection
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +30,310 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /user/{email}:
+    get:
+      operationId: getUser
+      tags: [auth]
+      summary: Get user by email
+      parameters:
+        - name: email
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+
+  /recruiter/tests/{email}:
+    get:
+      operationId: getRecruiterTests
+      tags: [recruiter]
+      summary: Get all tests for a recruiter
+      parameters:
+        - name: email
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of tests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TestSummary"
+
+  /create-contest:
+    post:
+      operationId: createContest
+      tags: [recruiter]
+      summary: Create a new contest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContestRequest"
+      responses:
+        "200":
+          description: Contest created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /contest-details/{testID}:
+    get:
+      operationId: getContestDetails
+      tags: [recruiter]
+      summary: Get contest details
+      parameters:
+        - name: testID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contest details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContestDetails"
+
+  /contest-questions/{testID}:
+    get:
+      operationId: getContestQuestions
+      tags: [recruiter]
+      summary: Get questions for a contest
+      parameters:
+        - name: testID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Question"
+
+  /contest-reports/{testID}:
+    get:
+      operationId: getContestReports
+      tags: [recruiter]
+      summary: Get plagiarism reports for a contest
+      parameters:
+        - name: testID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of submission reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SubmissionReport"
+
+  /plagiarism/{submissionID}/decision:
+    post:
+      operationId: updatePlagiarismDecision
+      tags: [plagiarism]
+      summary: Recruiter accepts or rejects flagged plagiarism
+      parameters:
+        - name: submissionID
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlagiarismDecisionRequest"
+      responses:
+        "200":
+          description: Decision recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /verify-contest:
+    post:
+      operationId: verifyContest
+      tags: [student]
+      summary: Verify a contest invite link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                link:
+                  type: string
+              required: [link]
+      responses:
+        "200":
+          description: Contest verified
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  contestId:
+                    type: integer
+
+  /test-questions/{testID}:
+    get:
+      operationId: getTestQuestions
+      tags: [student]
+      summary: Get questions for taking a test
+      parameters:
+        - name: testID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Questions list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TestQuestion"
+
+  /run-code:
+    post:
+      operationId: runCode
+      tags: [student]
+      summary: Run submitted code against test cases
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunCodeRequest"
+      responses:
+        "200":
+          description: Code execution results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunCodeResponse"
+
+  /final-submission:
+    post:
+      operationId: finalSubmission
+      tags: [student]
+      summary: Submit final answers for a test
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FinalSubmissionRequest"
+      responses:
+        "200":
+          description: Submission recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /student-submissions/{email}:
+    get:
+      operationId: getStudentSubmissions
+      tags: [student]
+      summary: Get student submission history
+      parameters:
+        - name: email
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Submission history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentSubmission"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +341,297 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required: [error]
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        testID:
+          type: integer
+      required: [success]
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    LoginResponse:
+      type: object
+      properties:
+        Login:
+          type: boolean
+        role:
+          type: string
+          enum: [student, recruiter]
+        name:
+          type: string
+        email:
+          type: string
+      required: [Login]
+
+    RegisterRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [student, recruiter]
+      required: [firstName, lastName, email, password, role]
+
+    UserResponse:
+      type: object
+      properties:
+        userID:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+
+    TestSummary:
+      type: object
+      properties:
+        testID:
+          type: integer
+        title:
+          type: string
+        duration:
+          type: integer
+        startTime:
+          type: string
+        endTime:
+          type: string
+        status:
+          type: string
+
+    ContestDetails:
+      type: object
+      properties:
+        testID:
+          type: integer
+        title:
+          type: string
+        duration:
+          type: integer
+        startTime:
+          type: string
+        endTime:
+          type: string
+        status:
+          type: string
+        studentCount:
+          type: integer
+        questionCount:
+          type: integer
+        avgPlagiarism:
+          type: number
+
+    CreateContestRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        duration:
+          type: integer
+        startTime:
+          type: string
+        endTime:
+          type: string
+        recruiterEmail:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuestionInput"
+      required: [title, duration, startTime, endTime, recruiterEmail, questions]
+
+    QuestionInput:
+      type: object
+      properties:
+        qTitle:
+          type: string
+        description:
+          type: string
+        inputFormat:
+          type: string
+        outputFormat:
+          type: string
+        constraints:
+          type: string
+        points:
+          type: integer
+        testCases:
+          type: array
+          items:
+            $ref: "#/components/schemas/TestCaseInput"
+
+    TestCaseInput:
+      type: object
+      properties:
+        input:
+          type: string
+        output:
+          type: string
+        isHidden:
+          type: boolean
+
+    Question:
+      type: object
+      properties:
+        questionID:
+          type: integer
+        testID:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        inputFormat:
+          type: string
+        outputFormat:
+          type: string
+        constraints:
+          type: string
+        points:
+          type: integer
+        sample_input:
+          type: string
+        sample_output:
+          type: string
+
+    TestQuestion:
+      type: object
+      properties:
+        questionID:
+          type: integer
+        title:
+          type: string
+        problem_statement:
+          type: string
+        constraints:
+          type: string
+        sample_input:
+          type: string
+        sample_output:
+          type: string
+
+    SubmissionReport:
+      type: object
+      properties:
+        submissionID:
+          type: integer
+        studentEmail:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        similarityScore:
+          type: number
+        aiDetectionConfidence:
+          type: number
+        status:
+          type: string
+        suspectedTool:
+          type: string
+        matchedSources:
+          type: string
+        recruiterDecision:
+          type: string
+        code:
+          type: string
+        submitted_at:
+          type: string
+
+    PlagiarismDecisionRequest:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum: [confirmed, dismissed]
+        recruiterEmail:
+          type: string
+      required: [decision, recruiterEmail]
+
+    RunCodeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+        questionID:
+          type: integer
+        language:
+          type: string
+      required: [code, questionID, language]
+
+    RunCodeResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              status:
+                type: string
+              userOutput:
+                type: string
+              expected:
+                type: string
+
+    FinalSubmissionRequest:
+      type: object
+      properties:
+        contestId:
+          type: integer
+        email:
+          type: string
+        submissions:
+          type: object
+          additionalProperties:
+            type: string
+      required: [contestId, email, submissions]
+
+    StudentSubmission:
+      type: object
+      properties:
+        submissionID:
+          type: integer
+        testTitle:
+          type: string
+        language:
+          type: string
+        similarity_score:
+          type: number
+        ai_confidence:
+          type: number
+        status:
+          type: string
+        created_at:
+          type: string

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "HackerRank Plagiarism Detection"
+version = "1.0.0"
+id = "artifacts/hackerrank-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19601
+
+[services.development]
+run = "pnpm --filter @workspace/hackerrank-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hackerrank-app", "run", "build" ]
+publicDir = "artifacts/hackerrank-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19601"
+BASE_PATH = "/"

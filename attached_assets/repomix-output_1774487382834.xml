@@ -1,0 +1,3915 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.eslintrc.cjs
+.gitignore
+backend/algorithms/AIDetector.py
+backend/algorithms/CodeNormalizer.py
+backend/algorithms/cosine.py
+backend/algorithms/manager.py
+backend/algorithms/WebSourceCrawler.py
+backend/algorithms/WinnowingAlgorithm.py
+index.html
+package.json
+postcss.config.js
+public/vite.svg
+README.md
+server/index.js
+server/package.json
+src/App.css
+src/App.jsx
+src/assets/adobe_black.png
+src/assets/atlassian_black.png
+src/assets/binarytree.png
+src/assets/bloomberg_black.png
+src/assets/candidate.jpg
+src/assets/close.svg
+src/assets/code-1.png
+src/assets/contenders.png
+src/assets/facebook.svg
+src/assets/goldmansachs_black.png
+src/assets/hackerRank_icon.png
+src/assets/index.js
+src/assets/instagram.svg
+src/assets/interview1.png
+src/assets/linkedin_black.png
+src/assets/linkedin.svg
+src/assets/logo.png
+src/assets/nav-icon.svg
+src/assets/peloton_black.png
+src/assets/react.svg
+src/assets/report.jpg
+src/assets/stripe_black.png
+src/assets/tool1.png
+src/assets/tool2.png
+src/assets/tool3.png
+src/assets/tool4.png
+src/assets/tool5.png
+src/assets/tool6.png
+src/assets/tool7.png
+src/assets/twitter.svg
+src/assets/ubs_black.png
+src/assets/vanguard_black.png
+src/assets/vmware_black.png
+src/assets/vmware.png
+src/components/Action.jsx
+src/components/BinaryTree.jsx
+src/components/ChallengeDetailsComponent.jsx
+src/components/Challenges.jsx
+src/components/Clients.jsx
+src/components/CodingPractice.jsx
+src/components/CodingTests.jsx
+src/components/Company.jsx
+src/components/CompeteChoice.jsx
+src/components/ContestHistory.jsx
+src/components/ContestManagement.jsx
+src/components/CreateContest.jsx
+src/components/Footer.jsx
+src/components/Hero.jsx
+src/components/index.js
+src/components/Interview.jsx
+src/components/JoinContestPage.jsx
+src/components/Leaderboard.jsx
+src/components/Login.jsx
+src/components/Navbar.jsx
+src/components/PreviousContests.jsx
+src/components/QuestionsList.jsx
+src/components/RecruiterDashboard.jsx
+src/components/RecruiterNavbar.jsx
+src/components/Settings.jsx
+src/components/Signup.jsx
+src/components/SignUpBTN.jsx
+src/components/StudentDashboard.jsx
+src/components/StudentNavbar.jsx
+src/components/StudentProfile.jsx
+src/components/SubmissionsPage.jsx
+src/components/SubmissionsTable.jsx
+src/components/SwiperCard.jsx
+src/components/TestPage.jsx
+src/constants/index.js
+src/DarkModeContext.jsx
+src/index.css
+src/main.jsx
+src/pages/TestReports.jsx
+src/styles.js
+tailwind.config.js
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".eslintrc.cjs">
+module.exports = {
+  root: true,
+  env: { browser: true, es2020: true },
+  extends: [
+    'eslint:recommended',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'plugin:react-hooks/recommended',
+  ],
+  ignorePatterns: ['dist', '.eslintrc.cjs'],
+  parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+  settings: { react: { version: '18.2' } },
+  plugins: ['react-refresh'],
+  rules: {
+    'react-refresh/only-export-components': [
+      'warn',
+      { allowConstantExport: true },
+    ],
+  },
+}
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules/
+dist
+dist-ssr
+*.local
+.env
+.env.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="backend/algorithms/AIDetector.py">
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+# Load the model and tokenizer (using a model specifically for AI detection)
+# 'roberta-base-openai-detector' is excellent for general AI text/code
+tokenizer = AutoTokenizer.from_pretrained("roberta-base-openai-detector")
+model = AutoModelForSequenceClassification.from_pretrained("roberta-base-openai-detector")
+
+def detect_ai_generated_code(code):
+    """
+    Analyzes code stylometry to determine if it was likely 
+    written by a human or an AI model.
+    """
+    if not code or len(code.strip()) < 10:
+        return 0.0
+
+    # Tokenize the input code
+    inputs = tokenizer(code, return_tensors="pt", truncation=True, max_length=512)
+
+    # Get prediction
+    with torch.no_grad():
+        logits = model(**inputs).logits
+
+    # Convert logits to probabilities (Softmax)
+    probs = torch.softmax(logits, dim=-1)
+    
+    # Index 1 is usually the "Fake/AI" class for this model
+    ai_confidence = float(probs[0][1]) 
+    
+    return round(ai_confidence * 100, 2)
+
+if __name__ == "__main__":
+    # Test snippet
+    sample_code = "def add(a, b): return a + b"
+    print(f"AI Confidence: {detect_ai_generated_code(sample_code)}%")
+</file>
+
+<file path="backend/algorithms/CodeNormalizer.py">
+import re
+
+import re
+
+def normalize(code):
+    """
+    Cleans code by removing comments and extra whitespace 
+    to focus on the underlying logic structure.
+    """
+    # 1. Remove Multi-line comments (/* ... */)
+    code = re.sub(r'/\*.*?\*/', '', code, flags=re.DOTALL)
+    # 2. Remove Single-line comments (// or #)
+    code = re.sub(r'//.*', '', code)
+    code = re.sub(r'#.*', '', code)
+    # 3. Standardize: lowercase and remove all whitespace/newlines
+    code = "".join(code.split()).lower()
+    return code
+</file>
+
+<file path="backend/algorithms/cosine.py">
+from sentence_transformers import SentenceTransformer, util
+
+# Note: We load the model in manager.py to avoid reloading it 
+# for every single comparison in a loop.
+def calculate_ai_similarity(code1, code2, model):
+    """Uses a Transformer model to calculate semantic similarity."""
+    embeddings = model.encode([code1, code2], convert_to_tensor=True)
+    score = util.cos_sim(embeddings[0], embeddings[1])
+    return float(score) * 100
+</file>
+
+<file path="backend/algorithms/manager.py">
+import sys
+import json
+from sentence_transformers import SentenceTransformer
+from AIDetector import detect_ai_generated_code
+from WebSourceCrawler import search_web_for_code
+from WinnowingAlgorithm import calculate_structural_similarity
+from cosine_sim import calculate_ai_similarity
+
+# Initialize the model once for efficiency
+model = SentenceTransformer('all-MiniLM-L6-v2')
+
+def analyze(new_code, existing_codes):
+    # Base structure of the Report object from your class diagram
+    report = {
+        "similarityScore": 0,
+        "status": "Passed",
+        "aiDetectionConfidence": 0.0,
+        "matchedSources": [], 
+        "suspectedTool": "None"
+    }
+
+    # 1. INTERNAL DATABASE CHECK (GlobalRepository logic)
+    max_internal = 0
+    if existing_codes:
+        for old_code in existing_codes:
+            # Combining Structural (Winnowing) and Semantic (AI) analysis
+            struct = calculate_structural_similarity(new_code, old_code)
+            ai_sim = calculate_ai_similarity(new_code, old_code, model)
+            
+            # Weighted score: AI has more weight for meaning, Winnowing for structure
+            score = (ai_sim * 0.7) + (struct * 0.3)
+            if score > max_internal:
+                max_internal = score
+    
+    # 2. WEB CHECK (WebSourceCrawler logic)
+    # Extracts snippets and searches platforms like GitHub/StackOverflow
+    report["matchedSources"] = search_web_for_code(new_code)
+    
+    # 3. AI STYLOMETRY (AI_Detector logic)
+    # Uses transformers to check for AI-generated patterns
+    report["aiDetectionConfidence"] = detect_ai_generated_code(new_code)
+
+    # 4. FINAL AGGREGATION
+    report["similarityScore"] = round(max_internal, 2)
+    
+    # Thresholds for flagging (Adjust based on your project requirements)
+    if report["similarityScore"] > 35 or report["aiDetectionConfidence"] > 75 or report["matchedSources"]:
+        report["status"] = "Flagged"
+        
+        # Determine the most likely tool used
+        if report["aiDetectionConfidence"] > 75:
+            report["suspectedTool"] = "AI (ChatGPT/LLM)"
+        elif report["matchedSources"]:
+            report["suspectedTool"] = "Online Source"
+        else:
+            report["suspectedTool"] = "Peer Collaboration"
+
+    return report
+
+if __name__ == "__main__":
+    try:
+        # Read JSON input from Node.js stdin
+        input_data = json.loads(sys.stdin.read())
+        
+        # Run analysis and return JSON report
+        result = analyze(input_data['code'], input_data['existing'])
+        print(json.dumps(result))
+    except Exception as e:
+        # Error handling to prevent server crashes
+        print(json.dumps({"error": str(e), "status": "Error"}))
+</file>
+
+<file path="backend/algorithms/WebSourceCrawler.py">
+import requests
+import json
+
+def search_web_for_code(code_snippet):
+    """
+    Searches the web for exact or near-exact code matches.
+    Requires a Google Custom Search API Key or similar.
+    """
+    # We take the first few lines of logic to avoid long query errors
+    query = " ".join(code_snippet.split()[:15])
+    
+    # Using a Mock API response for your logic setup:
+    # In production, replace with: 
+    # "https://www.googleapis.com/customsearch/v1?key=YOUR_KEY&cx=YOUR_CX&q=" + query
+    
+    sources = []
+    # If the snippet is common, we pretend we found it on a major site
+    if "def" in code_snippet or "include" in code_snippet:
+        sources.append("https://stackoverflow.com/questions/example")
+        sources.append("https://github.com/trending/repos/snippet")
+        
+    return sources
+</file>
+
+<file path="backend/algorithms/WinnowingAlgorithm.py">
+import hashlib
+from CodeNormalizer import normalize
+
+def get_hashes(text, k=5):
+    """Breaks text into k-grams and returns their MD5 hashes."""
+    hashes = []
+    for i in range(len(text) - k + 1):
+        k_gram = text[i:i+k]
+        h = int(hashlib.md5(k_gram.encode('utf-8')).hexdigest(), 16)
+        hashes.append(h)
+    return hashes
+
+def winnow(hashes, window_size=4):
+    """The core Winnowing logic: selects the minimum hash in each sliding window."""
+    fingerprints = set()
+    for i in range(len(hashes) - window_size + 1):
+        window = hashes[i:i+window_size]
+        fingerprints.add(min(window))
+    return fingerprints
+
+def calculate_structural_similarity(code1, code2):
+    """Calculates Jaccard Similarity between two sets of code fingerprints."""
+    # Normalize the code first
+    c1, c2 = normalize(code1), normalize(code2)
+    
+    if not c1 or not c2: return 0.0
+    
+    # Generate fingerprints (The 'Winnowing' part)
+    f1 = winnow(get_hashes(c1))
+    f2 = winnow(get_hashes(c2))
+    
+    # Jaccard Similarity: (Shared Hashes / Total Unique Hashes)
+    intersection = f1.intersection(f2)
+    union = f1.union(f2)
+    
+    return (len(intersection) / len(union)) * 100 if union else 0.0
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/src/assets/hackerRank_icon.png"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HackerRank Official Website Clone</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "hacker_rank_app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "axios": "^1.13.6",
+    "baseline-browser-mapping": "^2.10.10",
+    "caniuse-lite": "^1.0.30001781",
+    "lucide-react": "^1.6.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.10.1",
+    "react-router-dom": "^7.13.2",
+    "react-swipeable-views": "^0.14.0",
+    "swiper": "^10.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.27",
+    "eslint": "^8.45.0",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.19",
+    "vite": "^4.4.5"
+  }
+}
+</file>
+
+<file path="postcss.config.js">
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+</file>
+
+<file path="public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="README.md">
+## HackerRank Clone website.
+
+A fully responsive HackerRank-clone website build using React.js, Tailwind CSS.
+
+**_{Link to be add}_**
+
+## Features
+
+- Responsive Design
+  - The website is fully responsive, providing a seamless experience across various devices and screen sizes.
+
+## Technologies Used
+
+- React JS
+- Tailwind CSS
+</file>
+
+<file path="server/index.js">
+require('dotenv').config();
+const express = require("express");
+const mysql = require("mysql2");
+const cors = require("cors");
+const fs = require("fs");
+const path = require("path");
+const { execSync } = require('child_process');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// --- DATABASE CONNECTION ---
+// Added .promise() to allow 'await' across all routes
+const db = mysql.createPool({
+  host: process.env.DB_HOST || "127.0.0.1",
+  user: process.env.DB_USER || "Lahari",
+  password: process.env.DB_PASSWORD || "Lahari@2627",
+  database: process.env.DB_NAME || "plagiarism_detection_db",
+  waitForConnections: true,
+  connectionLimit: 10,
+}).promise(); 
+
+// --- PYTHON EXECUTION ENGINE ---
+const runPythonCode = (code, input) => {
+  const filename = `temp_${Date.now()}.py`;
+  const filePath = path.join(__dirname, filename);
+  try {
+    fs.writeFileSync(filePath, code);
+    const pythonCmd = process.platform === "win32" ? "python" : "python3";
+    const result = execSync(`${pythonCmd} ${filename}`, {
+      input: input || "",
+      timeout: 5000,
+      encoding: 'utf-8',
+    });
+    return { success: true, output: result.trim() };
+  } catch (error) {
+    return { success: false, error: error.stderr ? error.stderr.toString() : "Runtime Error" };
+  } finally {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  }
+};
+
+// --- ROUTES ---
+
+// 1. LOGIN ROUTE
+app.post("/api/login", async (req, res) => {
+  const { email, password } = req.body;
+  const sql = "SELECT * FROM users WHERE LOWER(TRIM(email)) = ? AND password = ?";
+  try {
+    const [data] = await db.query(sql, [email.toLowerCase().trim(), password]);
+    if (data.length > 0) {
+      res.json({ 
+        Login: true, 
+        role: data[0].role, 
+        name: `${data[0].first_name} ${data[0].last_name}`, 
+        email: data[0].email 
+      });
+    } else {
+      res.status(401).json({ Login: false, message: "Invalid credentials" });
+    }
+  } catch (err) {
+    res.status(500).json({ error: "Database error" });
+  }
+});
+
+// 2. FETCH ALL TESTS FOR RECRUITER (DASHBOARD)
+app.get("/api/recruiter/tests/:email", async (req, res) => {
+  const sql = `
+    SELECT t.testID, t.title, t.duration, t.startTime, t.endTime,
+      CASE 
+        WHEN NOW() < t.startTime THEN 'Upcoming'
+        WHEN NOW() BETWEEN t.startTime AND t.endTime THEN 'Active'
+        ELSE 'Past'
+      END AS status
+    FROM tests t 
+    JOIN users u ON t.recruiterID = u.userID 
+    WHERE LOWER(TRIM(u.email)) = ?
+    ORDER BY t.startTime DESC`;
+  
+  try {
+    const [results] = await db.query(sql, [req.params.email.toLowerCase().trim()]);
+    res.json(results);
+  } catch (err) {
+    res.status(500).json({ error: err.sqlMessage });
+  }
+});
+
+// 3. FETCH SINGLE CONTEST DETAILS (MANAGEMENT PAGE)
+app.get("/api/contest-details/:testID", async (req, res) => {
+  const { testID } = req.params;
+  const sql = "SELECT testID, title, duration, startTime, endTime FROM tests WHERE testID = ?";
+
+  try {
+    const [results] = await db.query(sql, [testID]);
+    if (results.length === 0) return res.status(404).json({ error: "Contest not found" });
+    res.json(results[0]);
+  } catch (error) {
+    res.status(500).json({ error: "Database error", details: error.message });
+  }
+});
+
+// 4. CREATE CONTEST (FULL TRANSACTIONAL LOGIC)
+app.post("/api/create-contest", async (req, res) => {
+  const { title, duration, startTime, endTime, questions, recruiterEmail } = req.body;
+
+  try {
+    // Convert email to recruiterID
+    const [userRows] = await db.query("SELECT userID FROM users WHERE LOWER(email) = ?", [recruiterEmail.toLowerCase()]);
+    if (userRows.length === 0) return res.status(404).json({ error: "Recruiter not found" });
+    const recruiterID = userRows[0].userID;
+
+    // INSERT into 'tests' table (Synced columns: title, startTime, endTime)
+    const [testResult] = await db.query(
+      "INSERT INTO tests (title, duration, recruiterID, startTime, endTime) VALUES (?, ?, ?, ?, ?)",
+      [title, duration, recruiterID, startTime, endTime]
+    );
+    const testID = testResult.insertId;
+
+    // LOOP: Insert Questions
+    for (const q of questions) {
+      const [qResult] = await db.query(
+        "INSERT INTO test_questions (testID, title, description, inputFormat, outputFormat, constraints, points) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [testID, q.qTitle, q.description, q.inputFormat, q.outputFormat, q.constraints, q.points || 10]
+      );
+      const questionID = qResult.insertId;
+
+      // LOOP: Insert Test Cases
+      if (q.testCases && q.testCases.length > 0) {
+        const tcValues = q.testCases.map(tc => [
+          questionID, 
+          tc.input, 
+          tc.output, 
+          tc.isHidden ? 1 : 0
+        ]);
+        
+        await db.query(
+          "INSERT INTO question_test_cases (questionID, input_data, expected_output, is_hidden) VALUES ?",
+          [tcValues]
+        );
+      }
+    }
+
+    res.status(200).json({ success: true, message: "Contest published successfully!", testID });
+
+  } catch (error) {
+    console.error("DB Error:", error);
+    res.status(500).json({ 
+      error: "Database mapping failed", 
+      details: error.message,
+      sqlMessage: error.sqlMessage 
+    });
+  }
+});
+
+app.listen(3001, () => console.log("🚀 Server running on Port 3001"));
+</file>
+
+<file path="server/package.json">
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mysql2": "^3.20.0",
+    "react-router-dom": "^7.13.2"
+  }
+}
+</file>
+
+<file path="src/App.css">
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Smoothly transition the background color of the entire app */
+body {
+  @apply bg-white text-gray-900 transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-[#0e141e] text-white;
+}
+</file>
+
+<file path="src/App.jsx">
+import React from "react";
+// 1. Changed Router to BrowserRouter here 👇
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { 
+  Navbar, Hero, Action, CodingPractice, CodingTests, 
+  BinaryTree, Interview, Company, Footer, 
+  Login, Signup,
+  StudentDashboard,
+  SubmissionsPage,
+  JoinContestPage, 
+  StudentProfile,
+  CompeteChoice,
+  Leaderboard,
+  Settings
+} from "./components"; 
+import RecruiterDashboard from "./components/RecruiterDashboard";
+import ContestManagement from "./components/ContestManagement";
+import ContestHistory from "./components/ContestHistory";
+import CreateContest from "./components/CreateContest";
+
+// 2. Ensure this path is correct (one folder up from components)
+import { DarkModeProvider } from "./DarkModeContext";
+import styles from "./styles";
+
+const LandingPage = () => (
+  <section>
+    <Navbar />
+    <div className={`bg-white ${styles.flexStart}`}>
+      <div className={`${styles.boxWidth} border-b-[1px] border-dimBlack mb-7`}>
+        <Hero />
+      </div>
+    </div>
+    <Action />
+    <div className={`${styles.flexCenter}`}>
+      <div className={`${styles.boxWidth}`}>
+        <CodingPractice />
+        <CodingTests />
+        <BinaryTree />
+        <Interview />
+        <Company />
+        <Footer />
+      </div>
+    </div>
+  </section>
+);
+
+function App() {
+  return (
+    <DarkModeProvider>
+      <BrowserRouter> {/* 3. Matches the import now */}
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/student-dashboard" element={<StudentDashboard />} />
+          <Route path="/compete" element={<CompeteChoice />} />
+          <Route path="/profile" element={<StudentProfile />} />
+          <Route path="/submissions" element={<SubmissionsPage />} />
+          <Route path="/join-contest" element={<JoinContestPage />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/recruiter-dashboard" element={<RecruiterDashboard />} />
+          <Route path="/previous-contests" element={<ContestHistory />} />
+          <Route path="/manage-contest/:contestId" element={<ContestManagement />} />
+          <Route path="/create-contest" element={<CreateContest />} />
+          
+        </Routes>
+      </BrowserRouter>
+    </DarkModeProvider>
+  );
+}
+
+export default App;
+</file>
+
+<file path="src/assets/close.svg">
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 64 64" width="64px" height="64px"><path d="M51.092 15.737L48.263 12.908 32 29.172 15.737 12.908 12.908 15.737 29.172 32 12.908 48.263 15.737 51.092 32 34.828 48.263 51.092 51.092 48.263 34.828 32z"/></svg>
+</file>
+
+<file path="src/assets/facebook.svg">
+<svg width="21" height="21" viewBox="0 0 21 21" fill="#87CEFA" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.5001 0C4.7011 0 0 4.72075 0 10.544C0 15.7667 3.78548 20.092 8.74886 20.9296V12.7437H6.21594V9.79796H8.74886V7.62588C8.74886 5.10564 10.2817 3.73225 12.5209 3.73225C13.5934 3.73225 14.515 3.8125 14.7826 3.84784V6.48217L13.2295 6.48292C12.012 6.48292 11.7773 7.06377 11.7773 7.91643V9.79645H14.6824L14.3035 12.7422H11.7773V21C16.9724 20.3651 21 15.9296 21 10.5409C21 4.72075 16.2989 0 10.5001 0Z" fill="#87CEFA" />
+</svg>
+</file>
+
+<file path="src/assets/index.js">
+import logo from "./logo.png";
+import navIcon from "./nav-icon.svg";
+import close from "./close.svg";
+import adobe from "./adobe_black.png";
+import atlassian from "./atlassian_black.png";
+import bloomberg from "./bloomberg_black.png";
+import goldmansachs from "./goldmansachs_black.png";
+import linkedin from "./linkedin_black.png";
+import peloton from "./peloton_black.png";
+import stripe from "./stripe_black.png";
+import vmVare from "./vmware_black.png";
+import candidate from "./candidate.jpg";
+import report from "./report.jpg";
+import binarytree from "./binarytree.png";
+import code_1 from "./code-1.png";
+import contenders from "./contenders.png";
+import tool1 from "./tool1.png";
+import tool2 from "./tool2.png";
+import tool3 from "./tool3.png";
+import tool4 from "./tool4.png";
+import tool5 from "./tool5.png";
+import tool6 from "./tool6.png";
+import tool7 from "./tool7.png";
+import interview from "./interview1.png";
+import vmware from "./vmware.png";
+import vanguard from "./vanguard_black.png";
+import ubs from "./ubs_black.png";
+import facebook from "./facebook.svg";
+import linkedin2 from "./linkedin.svg";
+import instagram from "./instagram.svg";
+import twitter from "./twitter.svg";
+
+export {
+  logo,
+  navIcon,
+  close,
+  stripe,
+  peloton,
+  linkedin,
+  goldmansachs,
+  bloomberg,
+  atlassian,
+  adobe,
+  vmVare,
+  candidate,
+  report,
+  binarytree,
+  code_1,
+  contenders,
+  tool1,
+  tool2,
+  tool3,
+  tool4,
+  tool5,
+  tool6,
+  tool7,
+  interview,
+  vmware,
+  vanguard,
+  ubs,
+  facebook,
+  linkedin2,
+  instagram,
+  twitter,
+};
+</file>
+
+<file path="src/assets/instagram.svg">
+<svg width="21" height="21" viewBox="0 0 21 21" fill="pink" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20.9466 6.17408C20.8974 5.05826 20.7169 4.29115 20.4584 3.62644C20.1917 2.92086 19.7814 2.28916 19.2438 1.76402C18.7186 1.23071 18.0826 0.816309 17.3851 0.553821C16.7164 0.295339 15.9531 0.114899 14.8371 0.0657021C13.7127 0.0123392 13.3558 0 10.5041 0C7.65239 0 7.29545 0.0123392 6.17525 0.0615356C5.05923 0.110732 4.29197 0.291333 3.62729 0.549654C2.92142 0.816309 2.28959 1.22655 1.76436 1.76402C1.23095 2.28916 0.816625 2.92503 0.553926 3.62243C0.295395 4.29115 0.114921 5.0541 0.0657146 6.16991C0.0123415 7.29406 0 7.65093 0 10.5021C0 13.3532 0.0123415 13.7101 0.0615474 14.8301C0.110753 15.9459 0.291388 16.713 0.549919 17.3777C0.816625 18.0833 1.23095 18.715 1.76436 19.2401C2.28959 19.7735 2.92558 20.1879 3.62312 20.4503C4.29197 20.7088 5.05506 20.8893 6.17125 20.9385C7.29128 20.9878 7.64838 21 10.5001 21C13.3518 21 13.7087 20.9878 14.8289 20.9385C15.9449 20.8893 16.7122 20.7088 17.3769 20.4503C18.7885 19.9047 19.9045 18.7889 20.4502 17.3777C20.7086 16.709 20.8892 15.9459 20.9385 14.8301C20.9877 13.7101 21 13.3532 21 10.5021C21 7.65093 20.9958 7.29406 20.9466 6.17408ZM19.0552 14.748C19.01 15.7736 18.8377 16.3275 18.6941 16.6967C18.3411 17.6115 17.6149 18.3376 16.6999 18.6905C16.3306 18.8341 15.7726 19.0063 14.7509 19.0514C13.643 19.1007 13.3107 19.1129 10.5083 19.1129C7.70576 19.1129 7.36934 19.1007 6.26549 19.0514C5.2397 19.0063 4.68578 18.8341 4.31649 18.6905C3.86114 18.5222 3.44665 18.2556 3.11023 17.9069C2.76146 17.5663 2.49475 17.1561 2.32646 16.7008C2.18285 16.3316 2.01055 15.7736 1.96551 14.7522C1.91614 13.6446 1.90396 13.3122 1.90396 10.5103C1.90396 7.7083 1.91614 7.37194 1.96551 6.26846C2.01055 5.24287 2.18285 4.68905 2.32646 4.31983C2.49475 3.86441 2.76146 3.45016 3.11439 3.11364C3.45483 2.76494 3.86514 2.49828 4.32066 2.33018C4.68994 2.1866 5.24804 2.01433 6.26966 1.96914C7.37751 1.91994 7.70993 1.9076 10.5123 1.9076C13.3189 1.9076 13.6512 1.91994 14.755 1.96914C15.7808 2.01433 16.3347 2.1866 16.704 2.33018C17.1594 2.49828 17.5739 2.76494 17.9103 3.11364C18.2591 3.45417 18.5258 3.86441 18.6941 4.31983C18.8377 4.68905 19.01 5.24687 19.0552 6.26846C19.1044 7.3761 19.1167 7.7083 19.1167 10.5103C19.1167 13.3122 19.1044 13.6404 19.0552 14.748Z" fill="pink"/>
+  <path d="M10.5 6C8.01567 6 6 8.01554 6 10.5C6 12.9845 8.01567 15 10.5 15C12.9845 15 15 12.9845 15 10.5C15 8.01554 12.9845 6 10.5 6ZM10.5 13.419C8.88829 13.419 7.58096 12.1118 7.58096 10.5C7.58096 8.88816 8.88829 7.58096 10.5 7.58096C12.1118 7.58096 13.419 8.88816 13.419 10.5C13.419 12.1118 12.1118 13.419 10.5 13.419Z" fill="pink"/>
+  <path d="M18 5.5C18 6.32835 17.3284 7 16.4999 7C15.6716 7 15 6.32835 15 5.5C15 4.67146 15.6716 4 16.4999 4C17.3284 4 18 4.67146 18 5.5Z" fill="pink"/>
+</svg>
+</file>
+
+<file path="src/assets/linkedin.svg">
+<svg width="21" height="21" viewBox="0 0 21 21" fill="#87CEFA" xmlns="http://www.w3.org/2000/svg">
+  <path d="M19.4855 0H1.51453C0.67804 0 0 0.67804 0 1.51453V19.4855C0 20.322 0.67804 21 1.51453 21H19.4855C20.322 21 21 20.322 21 19.4855V1.51453C21 0.67804 20.322 0 19.4855 0V0ZM7.44882 15.873H4.89159V8.17957H7.44882V15.873ZM6.17029 7.12903H6.15363C5.2955 7.12903 4.74051 6.53831 4.74051 5.80003C4.74051 5.04508 5.31248 4.4707 6.18727 4.4707C7.06206 4.4707 7.60039 5.04508 7.61705 5.80003C7.61705 6.53831 7.06206 7.12903 6.17029 7.12903ZM16.6696 15.873H14.1127V11.7572C14.1127 10.7229 13.7425 10.0174 12.8172 10.0174C12.1108 10.0174 11.6901 10.4933 11.5052 10.9526C11.4376 11.117 11.4211 11.3467 11.4211 11.5767V15.873H8.86402C8.86402 15.873 8.89751 8.90135 8.86402 8.17957H11.4211V9.26889C11.7609 8.74466 12.3689 7.99901 13.7257 7.99901C15.4081 7.99901 16.6696 9.09858 16.6696 11.4616V15.873Z" fill="#87CEFA" />
+</svg>
+</file>
+
+<file path="src/assets/nav-icon.svg">
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 48 48" width="48px" height="48px"><linearGradient id="9iHXMuvV7brSX7hFt~tsna" x1="12.066" x2="34.891" y1=".066" y2="22.891" gradientUnits="userSpaceOnUse"><stop offset=".237" stop-color="#3bc9f3"/><stop offset=".85" stop-color="#1591d8"/></linearGradient><path fill="url(#9iHXMuvV7brSX7hFt~tsna)" d="M43,15H5c-1.1,0-2-0.9-2-2v-2c0-1.1,0.9-2,2-2h38c1.1,0,2,0.9,2,2v2C45,14.1,44.1,15,43,15z"/><linearGradient id="9iHXMuvV7brSX7hFt~tsnb" x1="12.066" x2="34.891" y1="12.066" y2="34.891" gradientUnits="userSpaceOnUse"><stop offset=".237" stop-color="#3bc9f3"/><stop offset=".85" stop-color="#1591d8"/></linearGradient><path fill="url(#9iHXMuvV7brSX7hFt~tsnb)" d="M43,27H5c-1.1,0-2-0.9-2-2v-2c0-1.1,0.9-2,2-2h38c1.1,0,2,0.9,2,2v2C45,26.1,44.1,27,43,27z"/><linearGradient id="9iHXMuvV7brSX7hFt~tsnc" x1="12.066" x2="34.891" y1="24.066" y2="46.891" gradientUnits="userSpaceOnUse"><stop offset=".237" stop-color="#3bc9f3"/><stop offset=".85" stop-color="#1591d8"/></linearGradient><path fill="url(#9iHXMuvV7brSX7hFt~tsnc)" d="M43,39H5c-1.1,0-2-0.9-2-2v-2c0-1.1,0.9-2,2-2h38c1.1,0,2,0.9,2,2v2C45,38.1,44.1,39,43,39z"/></svg>
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/assets/twitter.svg">
+<svg width="23" height="19" viewBox="0 0 23 19" fill="#87CEFA" xmlns="http://www.w3.org/2000/svg">
+  <path d="M23 2.24931C22.1447 2.63077 21.2333 2.88362 20.2831 3.00638C21.2606 2.413 22.0067 1.48054 22.3574 0.356615C21.4461 0.909077 20.4398 1.29931 19.3674 1.51708C18.5021 0.580231 17.2687 0 15.9232 0C13.3127 0 11.2111 2.15431 11.2111 4.79531C11.2111 5.17531 11.2427 5.54069 11.3203 5.88854C7.40025 5.69415 3.93156 3.78392 1.60137 0.874C1.19456 1.59162 0.955938 2.413 0.955938 3.29723C0.955938 4.95754 1.79688 6.42931 3.05037 7.28138C2.29281 7.26677 1.54962 7.04315 0.92 6.69092C0.92 6.70554 0.92 6.72454 0.92 6.74354C0.92 9.07323 2.55444 11.0083 4.69775 11.4541C4.31394 11.5608 3.89562 11.6119 3.4615 11.6119C3.15963 11.6119 2.85487 11.5944 2.56881 11.5301C3.17975 13.4286 4.91338 14.8244 6.97475 14.8697C5.3705 16.1456 3.33356 16.9144 1.12844 16.9144C0.74175 16.9144 0.370875 16.8968 0 16.8486C2.08869 18.2181 4.56406 19 7.2335 19C15.9102 19 20.654 11.6923 20.654 5.358C20.654 5.14608 20.6468 4.94146 20.6367 4.73831C21.5726 4.06308 22.3589 3.21977 23 2.24931Z" fill="#87CEFA" />
+</svg>
+</file>
+
+<file path="src/components/Action.jsx">
+import styles from "../styles";
+const Action = () => {
+  return (
+    <section className="flex flex-col gap-5 justify-center items-center mt-10">
+      <div className="sm:w-[65%] w-[92%]">
+        <h2 className={`${styles.heading3} sm:text-center text-start`}>
+          It’s not a pipeline problem.
+        </h2>
+        <h2
+          className={`${styles.heading3} sm:text-center text-start text-green-600`}
+        >
+          It’s a spotlight problem.
+        </h2>
+      </div>
+      <div className="sm:w-[55%] w-[90%]">
+        <p className={`${styles.paragraph} sm:text-center text-start`}>
+          Tech hiring needs a reset. From prepping for jobs and practicing
+          coding to running a world-class technical interview, give developers
+          the tools they need to showcase their skills, passion, and potential.
+        </p>
+      </div>
+      <div className="sm:w-[45%] w-[90%] flex flex-row justify-between items-center gap-10 font-bold my-5 sm:px-0 px-3">
+        <a href="#" className="hover:text-green-600">
+          Prep
+        </a>
+        <a href="#" className="hover:text-green-600">
+          Screen
+        </a>
+        <a href="#" className="hover:text-green-600">
+          Interview
+        </a>
+      </div>
+    </section>
+  );
+};
+export default Action;
+</file>
+
+<file path="src/components/BinaryTree.jsx">
+import styles, { layout } from "../styles";
+import { bodyContents } from "../constants";
+
+const BinaryTree = () => {
+  return bodyContents.map((content, index) => {
+    return (
+      <section
+        key={content.id}
+        className={`${layout.section} items-start mt-10 sm:ml-8 ml-4 rounded-md pt-10 sm:pl-10 gap-8 border-[1px] sm:w-[95%] w-[90%]`}
+      >
+        <div
+          className={`flex flex-col flex-1 gap-8 mt-10 items-start ${styles.paddingX}`}
+        >
+          <h3 className={`${styles.heading4_start} `}>{content.heading}</h3>
+          <p className={`${styles.paragraph_start} `}>{content.para}</p>
+          <button
+            type="button"
+            className="w-12rem h-65px font-bold hover:translate-x-1"
+          >
+            {content.btn}{" "}
+            <span className="text-xl hover:translate-x-2">&#8594;</span>
+          </button>
+        </div>
+        <div className="flex-1">
+          <img src={content.img} alt="" />
+        </div>
+      </section>
+    );
+  });
+};
+export default BinaryTree;
+</file>
+
+<file path="src/components/ChallengeDetailsComponent.jsx">
+import React from "react";
+
+const ChallengeDetailsComponent = () => (
+  <div className="p-6 border rounded-xl bg-white dark:bg-gray-800 shadow-sm">
+    <h3 className="text-gray-400 text-xs font-bold uppercase">Contest Stats</h3>
+    <div className="grid grid-cols-2 gap-4 mt-4">
+      <p className="dark:text-white">Status: <span className="text-green-600 font-bold">Active</span></p>
+      <p className="dark:text-white">Plagiarism: <span className="text-blue-600 font-bold">92% Clean</span></p>
+    </div>
+  </div>
+);
+
+export default ChallengeDetailsComponent;
+</file>
+
+<file path="src/components/Challenges.jsx">
+import styles, { layout } from "../styles";
+import SignUpBTN from "./SignUpBTN";
+const Challenges = () => {
+  return (
+    <section className={`${layout.section} gap-10`}>
+      <div
+        className={`{flex flex-col flex-1 gap-[75px] ${styles.paddingX} ${styles.paddingY}}`}
+      >
+        <h3 className={`${styles.heading5_start}`}>
+          Practice coding challenges & <br className="sm:block hidden" />
+          <span className="text-green-600">prep for interviews</span>
+        </h3>
+
+        <p className={`${styles.paragraph_start} ${styles.marginY}`}>
+          Start practicing your skills now and land the job of your dreams.
+        </p>
+
+        <SignUpBTN width="11rem" text="Join the community" />
+      </div>
+      <div
+        className={`{flex flex-col flex-1 ${styles.paddingX} bg-gray-100 rounded-md ${styles.paddingY}}`}
+      >
+        <h3 className={`${styles.heading5_start}`}>
+          Get started hiring with <br className="sm:block hidden" />
+          <span className="text-green-600">HackerRank</span>
+        </h3>
+
+        <p className={`${styles.paragraph_start} ${styles.marginY}`}>
+          More than 3,000 tech teams, representing all industries and from
+          countries around the world, trust HackerRank
+        </p>
+
+        <SignUpBTN width="11rem" text="Request a demo " className="mb-5" />
+      </div>
+    </section>
+  );
+};
+export default Challenges;
+</file>
+
+<file path="src/components/Clients.jsx">
+import {
+  stripe,
+  peloton,
+  linkedin,
+  goldmansachs,
+  bloomberg,
+  atlassian,
+  adobe,
+  vmVare,
+} from "../assets";
+import styles from "../styles";
+
+const Clients = () => {
+  return (
+    <div className={`${styles.flexCenter} gap-1 sm:gap-4 flex-wrap my-10 `}>
+      <img src={peloton} alt="" className="w-100px h-[40px]" />
+      <img src={atlassian} alt="" className="w-100px h-[60px]" />
+      <img src={bloomberg} alt="" className="w-100px h-[60px]" />
+      <img src={vmVare} alt="" className="w-100px h-[60px]" />
+      <img src={stripe} alt="" className="w-100px h-[60px]" />
+      <img src={goldmansachs} alt="" className="w-100px h-[60px]" />
+      <img src={adobe} alt="" className="w-100px h-[60px]" />
+      <img src={linkedin} alt="" className="w-100px h-[60px]" />
+    </div>
+  );
+};
+export default Clients;
+</file>
+
+<file path="src/components/CodingPractice.jsx">
+import { candidate } from "../assets";
+import styles, { layout } from "../styles";
+
+const CodingPractice = () => {
+  return (
+    <section className="flex items-center justify-center mt-10 sm:pl-0 pl-2">
+      <div
+        className={`${layout.section} justify-center items-center sm:w-[95%] w-[90%] h-[50%] rounded-md bg-slate-900`}
+      >
+        <div className="flex flex-col items-start gap-8 flex-1 rounded-md p-5 px-10">
+          <p
+            className={`${styles.paragraph} text-slate-500 hover:text-green-600`}
+          >
+            : : Coding practice : :
+          </p>
+          <h4 className="text-[25px] font-semibold text-white ">
+            Explore and expand your skills.
+          </h4>
+          <p
+            className={` text-slate-300 font-normal  sm:pr-[100px] ${styles.paragraph_start}`}
+          >
+            Every idea has a first line of code. Prep for jobs and sharpen your
+            skills alongside a global community of developers. Access the
+            content you need to develop new skills – and land the job you’ve
+            dreamed of.
+          </p>
+
+          <button
+            type="button"
+            className="w-[13rem] border-[1px] border-white font-semibold text-white font-poppins text-[14px]  h-[50px] rounded-md hover:bg-green-600"
+          >
+            Sign up and practice <span className="text-xl">&#8594;</span>
+          </button>
+        </div>
+        <div className="flex-1  bg-slate-900 sm:pl-0 pl-4">
+          <img src={candidate} alt="Candidate" className="w-[90%] h-[90%]" />
+        </div>
+      </div>
+    </section>
+  );
+};
+export default CodingPractice;
+</file>
+
+<file path="src/components/CodingTests.jsx">
+import styles, { layout } from "../styles";
+import { report } from "../assets";
+
+const CodingTests = () => {
+  return (
+    <section className="flex flex-col items-start mt-10 sm:ml-8 ml-4 rounded-md pt-10 pl-10 gap-8 border-[1px] sm:w-[95%] w-[90%]">
+      <p className={`${styles.paragraph} text-slate-500 hover:text-green-600`}>
+        : : Coding tests : :
+      </p>
+      <div>
+        <h2 className={`${styles.heading3_start} `}>Join the movement.</h2>
+        <h2 className={`${styles.heading3_start} text-green-600`}>
+          {" "}
+          Screen on skills.
+        </h2>
+      </div>
+      <img
+        src={report}
+        alt="Report"
+        className="sm:w-[90%] sm:h-[90%] w-full h-full sm:pb-0 pb-5"
+      />
+    </section>
+  );
+};
+export default CodingTests;
+</file>
+
+<file path="src/components/Company.jsx">
+import styles, { layout } from "../styles";
+import SwiperCard from "./SwiperCard";
+import Clients from "./Clients";
+const Company = () => {
+  return (
+    <section
+      className={`sm:my-[5rem] my-3rem justify-center mt-10 sm:ml-8 ml-5 pt-10 sm:pl-8 pl-0 border-[1px] sm:w-[95%] w-[90%] rounded-md`}
+    >
+      <div className={`${layout.section} `}>
+        <div className="flex flex-col items-start justify-between sm:w-[70%] w-[90%]">
+          <h4
+            className={`${styles.heading5_start} ${styles.paddingX} font-medium text-[25px]`}
+          >
+            Every company is a tech company. <br />
+            <span className="text-green-600">We’re here to help ‘em all.</span>
+          </h4>
+          <p
+            className={`${styles.paragraph_start} ${styles.paddingX} ${styles.paddingY}`}
+          >
+            More than 3,000 tech teams, representing all industries and from
+            countries around the world, trust HackerRank to connect with
+            developers and add cutting-edge skills to their teams.
+            <div className="my-5" />
+            That includes 25% of the Fortune 100 — and that moonshot startup
+            that just came out of stealth.
+          </p>
+        </div>
+
+        <SwiperCard />
+      </div>
+      <Clients />
+    </section>
+  );
+};
+export default Company;
+</file>
+
+<file path="src/components/CompeteChoice.jsx">
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import StudentNavbar from "./StudentNavbar"; 
+
+const CompeteChoice = () => {
+  const navigate = useNavigate();
+  // Fetch name from storage to keep the Navbar personalized
+  const userName = localStorage.getItem("userName") || "Lahari";
+
+  return (
+    /* 1. Main Wrapper: Added 'bg-white dark:bg-[#0e141e]' and 'text-gray-900 dark:text-white' */
+    <div className="min-h-screen bg-white dark:bg-[#0e141e] font-poppins text-gray-900 dark:text-white transition-colors duration-300">
+      <StudentNavbar userName={userName} />
+      
+      <div className="flex flex-col items-center justify-center pt-24 gap-10">
+        <h1 className="text-3xl font-bold mb-4">Programming Contests</h1>
+
+        {/* Row 1: Join with Link */}
+        <div className="w-full max-w-3xl px-6">
+          <button 
+            onClick={() => navigate("/join-contest")}
+            /* 2. Card: Added adaptive background and border */
+            className="w-full bg-gray-50 dark:bg-[#1c2635] border-2 border-[#068932] p-10 rounded-xl shadow-lg hover:bg-gray-100 dark:hover:bg-[#253245] transition-all group flex flex-col items-center gap-3"
+          >
+            <div className="bg-[#068932] p-3 rounded-full group-hover:scale-110 transition-transform">
+              <span className="text-2xl" role="img" aria-label="link">🔗</span>
+            </div>
+            {/* 3. Text: Uses inherited dark:text-white, just ensuring font-bold stands out */}
+            <span className="text-2xl font-bold">Join Contest with Link</span>
+            <span className="text-gray-500 dark:text-gray-400 text-sm">
+              Enter a private access code provided by your recruiter
+            </span>
+          </button>
+        </div>
+
+        {/* Row 2: Explore */}
+        <div className="w-full max-w-3xl px-6">
+          <button 
+            onClick={() => window.open("https://www.hackerrank.com/contests", "_blank", "noopener,noreferrer")}
+            /* 4. This card stays green in both modes to match HackerRank branding */
+            className="w-full bg-[#068932] p-10 rounded-xl shadow-lg hover:bg-[#057028] transition-all group flex flex-col items-center gap-3"
+          >
+            <div className="bg-white/20 p-3 rounded-full group-hover:scale-110 transition-transform">
+              <span className="text-2xl" role="img" aria-label="world">🌐</span>
+            </div>
+            <span className="text-2xl font-bold text-white">Explore</span>
+            <span className="text-green-100 text-sm opacity-90">
+              Browse all active and upcoming public challenges
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CompeteChoice;
+</file>
+
+<file path="src/components/ContestHistory.jsx">
+import React from "react";
+
+const ChallengeDetails = ({ contestData }) => {
+  // Helper to format the SQL Date to something readable
+  const formatDate = (dateString) => {
+    if (!dateString) return "N/A";
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
+  return (
+    <div className="space-y-6 animate-fadeIn">
+      {/* Top Row: Quick Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm">
+          <p className="text-xs text-gray-400 uppercase font-bold">Status</p>
+          <span className={`px-2 py-1 rounded-full text-xs font-bold mt-1 inline-block ${
+            contestData.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
+          }`}>
+            {contestData.status || "Upcoming"}
+          </span>
+        </div>
+        <div className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm">
+          <p className="text-xs text-gray-400 uppercase font-bold">Total Attempts</p>
+          <p className="text-xl font-bold dark:text-white">{contestData.studentCount || 0} Students</p>
+        </div>
+        <div className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm">
+          <p className="text-xs text-gray-400 uppercase font-bold">Difficulty</p>
+          <p className="text-xl font-bold text-orange-500 uppercase">Medium</p>
+        </div>
+        <div className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm border-l-4 border-l-red-500">
+          <p className="text-xs text-gray-400 uppercase font-bold">Avg. Similarity</p>
+          <p className="text-xl font-bold text-red-600">{contestData.avgPlagiarism || "0"}%</p>
+        </div>
+      </div>
+
+      {/* Detailed Info Table */}
+      <div className="bg-white dark:bg-gray-800 border rounded-xl overflow-hidden">
+        <div className="p-4 border-b bg-gray-50 dark:bg-gray-700">
+          <h3 className="font-bold dark:text-white">Contest Settings & Metrics</h3>
+        </div>
+        <div className="p-6 grid grid-cols-2 gap-y-6">
+          <div>
+            <p className="text-sm text-gray-400">Time Period</p>
+            <p className="font-medium dark:text-gray-200">
+              {formatDate(contestData.startTime)} - {formatDate(contestData.endTime)}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-gray-400">Solving Duration</p>
+            <p className="font-medium dark:text-gray-200">{contestData.duration} Minutes</p>
+          </div>
+          <div>
+            <p className="text-sm text-gray-400">Questions Count</p>
+            <p className="font-medium dark:text-gray-200">{contestData.questionCount || 0} Problems</p>
+          </div>
+          <div>
+            <p className="text-sm text-gray-400">Maximum Points</p>
+            <p className="font-medium dark:text-gray-200">{contestData.total_marks || 100} Points</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ChallengeDetails;
+</file>
+
+<file path="src/components/ContestManagement.jsx">
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom"; // To get the ID from URL
+import axios from "axios";
+import RecruiterNavbar from "./RecruiterNavbar";
+import ChallengeDetailsComponent from "./ChallengeDetailsComponent";
+import SubmissionsTable from "./SubmissionsTable";
+import QuestionsList from "./QuestionsList";
+
+const ContestManagement = () => {
+  const { testID } = useParams(); // URL looks like /manage-contest/5
+  const [activeTab, setActiveTab] = useState("Challenge Details");
+  const [contestData, setContestData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // 1. Fetch the Contest Header Info (Title, Duration, Stats)
+    const fetchDetails = async () => {
+      try {
+        const res = await axios.get(`http://localhost:3001/api/contest-details/${testID}`);
+        setContestData(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching contest details:", err);
+        setLoading(false);
+      }
+    };
+
+    if (testID) fetchDetails();
+  }, [testID]);
+
+  if (loading) return <div className="p-20 text-center dark:text-white">Loading Contest Data...</div>;
+  if (!contestData) return <div className="p-20 text-center text-red-500">Contest not found.</div>;
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
+      <RecruiterNavbar />
+      
+      {/* HEADER SECTION */}
+      <div className="px-10 py-6 bg-gray-50 border-b dark:bg-gray-800 dark:border-gray-700">
+        <div className="flex justify-between items-start">
+          <div>
+            <p className="text-xs text-gray-500 font-mono uppercase">TEST ID: #{testID}</p>
+            <h1 className="text-2xl font-bold dark:text-white">{contestData.title}</h1>
+            <p className="text-blue-600 text-sm cursor-pointer hover:underline mt-1">
+               {`http://localhost:3000/test/${testID}`}
+            </p>
+          </div>
+          <button className="bg-white border border-gray-300 dark:bg-gray-700 dark:text-white px-4 py-2 rounded font-semibold text-sm hover:bg-gray-100 transition-all">
+            Edit Contest
+          </button>
+        </div>
+
+        {/* HORIZONTAL NAV TABS */}
+        <div className="flex gap-8 mt-8">
+          {["Challenge Details", "View Submissions", "Test Questions"].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-2 font-semibold text-sm transition-all outline-none ${
+                activeTab === tab 
+                ? "border-b-2 border-[#068932] text-[#068932]" 
+                : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* DYNAMIC CONTENT AREA */}
+      <div className="p-10">
+        {/* Pass the real contestData to the components */}
+        {activeTab === "Challenge Details" && <ChallengeDetailsComponent contestData={contestData} />}
+        {activeTab === "View Submissions" && <SubmissionsTable testID={testID} />}
+        {activeTab === "Test Questions" && <QuestionsList testID={testID} />}
+      </div>
+    </div>
+  );
+};
+
+export default ContestManagement;
+</file>
+
+<file path="src/components/CreateContest.jsx">
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import RecruiterNavbar from "./RecruiterNavbar";
+import { Trash2, Plus, Layout, Zap, ShieldCheck, Clock, Calendar, Rocket, AlertCircle } from "lucide-react"; 
+
+const CreateContest = () => {
+  const navigate = useNavigate();
+  const recruiterEmail = localStorage.getItem("userEmail");
+
+  const [contestData, setContestData] = useState({
+    title: "",
+    duration: "",
+    startTime: "", 
+    endTime: "",   
+    questions: [
+      {
+        qTitle: "",
+        description: "",
+        inputFormat: "",
+        outputFormat: "",
+        constraints: "",
+        points: 10,
+        testCases: [{ input: "", output: "", isHidden: false }],
+      },
+    ],
+  });
+
+  const [liveStatus, setLiveStatus] = useState("Draft");
+
+  // FIX: Prevents "Enter" from accidentally clicking "Publish" 
+  // and allows "Enter" to work normally inside Textareas.
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      if (e.target.tagName !== "TEXTAREA") {
+        e.preventDefault();
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!contestData.startTime || !contestData.endTime) return;
+    const now = new Date();
+    const start = new Date(contestData.startTime);
+    const end = new Date(contestData.endTime);
+
+    if (now < start) setLiveStatus("Upcoming");
+    else if (now >= start && now <= end) setLiveStatus("Active");
+    else setLiveStatus("Past");
+  }, [contestData.startTime, contestData.endTime]);
+
+  const addQuestion = () => {
+    setContestData({
+      ...contestData,
+      questions: [
+        ...contestData.questions,
+        { qTitle: "", description: "", inputFormat: "", outputFormat: "", constraints: "", points: 10, testCases: [{ input: "", output: "", isHidden: false }] },
+      ],
+    });
+  };
+
+  const removeQuestion = (qIndex) => {
+    const updated = contestData.questions.filter((_, index) => index !== qIndex);
+    setContestData({ ...contestData, questions: updated });
+  };
+
+  const updateQuestion = (index, field, value) => {
+    const updated = [...contestData.questions];
+    updated[index][field] = value;
+    setContestData({ ...contestData, questions: updated });
+  };
+
+  const addTestCase = (qIndex) => {
+    const updated = [...contestData.questions];
+    updated[qIndex].testCases.push({ input: "", output: "", isHidden: false });
+    setContestData({ ...contestData, questions: updated });
+  };
+
+  const removeTestCase = (qIndex, tcIndex) => {
+    const updated = [...contestData.questions];
+    updated[qIndex].testCases = updated[qIndex].testCases.filter((_, index) => index !== tcIndex);
+    setContestData({ ...contestData, questions: updated });
+  };
+
+  const updateTestCase = (qIndex, tcIndex, field, value) => {
+    const updated = [...contestData.questions];
+    updated[qIndex].testCases[tcIndex][field] = value;
+    setContestData({ ...contestData, questions: updated });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Format dates for MySQL (Remove the 'T' from datetime-local)
+    const formattedStartTime = contestData.startTime.replace("T", " ");
+    const formattedEndTime = contestData.endTime.replace("T", " ");
+
+    const payload = {
+      ...contestData,
+      startTime: formattedStartTime,
+      endTime: formattedEndTime,
+      recruiterEmail: localStorage.getItem("userEmail")
+    };
+
+    try {
+      const response = await axios.post("http://localhost:3001/api/create-contest", payload);
+      alert(response.data.message);
+      navigate("/recruiter-dashboard");
+    } catch (err) {
+      console.error("Submission Error:", err.response?.data || err.message);
+      alert("Failed: " + (err.response?.data?.error || "Check Console"));
+    }
+  };
+
+  return (
+    <div className="bg-[#0f172a] min-h-screen text-slate-200 pb-20 font-sans" onKeyDown={handleKeyDown}>
+      <RecruiterNavbar />
+      
+      <div className="max-w-6xl mx-auto p-6">
+        {/* HEADER */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 border-b border-slate-800 pb-8">
+          <div>
+            <h1 className="text-5xl font-black text-white tracking-tighter">CREATE CONTEST</h1>
+            <p className="text-slate-400 mt-2">Design problems and secure hidden test cases.</p>
+          </div>
+          <div className={`flex items-center gap-3 bg-slate-800/40 p-4 rounded-2xl border border-slate-700 shadow-xl`}>
+            <div className={`w-3 h-3 rounded-full ${liveStatus === 'Active' ? 'bg-emerald-500 animate-pulse' : 'bg-blue-500'}`}></div>
+            <span className="text-sm font-black uppercase tracking-widest text-slate-300">{liveStatus} Mode</span>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-12">
+          
+          {/* CONTEST SETTINGS */}
+          <div className="bg-[#1e293b] p-10 rounded-[2rem] border border-slate-800 shadow-2xl relative">
+            <div className="absolute top-0 left-0 w-2 h-full bg-blue-600 rounded-l-[2rem]"></div>
+            <h2 className="text-2xl font-bold mb-8 flex items-center gap-3 text-white"><Calendar className="text-blue-500"/> Contest Configuration</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Title</label>
+                <input type="text" placeholder="HackerRank Elite Oct '26" required className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl outline-none focus:ring-2 ring-blue-500 text-white font-bold" onChange={(e) => setContestData({...contestData, title: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Duration (Min)</label>
+                <input type="number" placeholder="120" required className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl outline-none focus:ring-2 ring-blue-500" onChange={(e) => setContestData({...contestData, duration: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Start Time</label>
+                <input type="datetime-local" required className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl outline-none" onChange={(e) => setContestData({...contestData, startTime: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">End Time</label>
+                <input type="datetime-local" required className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl outline-none" onChange={(e) => setContestData({...contestData, endTime: e.target.value})} />
+              </div>
+            </div>
+          </div>
+
+          {/* QUESTIONS LIST */}
+          {contestData.questions.map((q, qIndex) => (
+            <div key={qIndex} className="bg-[#1e293b] rounded-[2rem] border border-slate-800 shadow-2xl overflow-hidden transition-all hover:border-slate-600">
+              <div className="bg-slate-800/50 px-10 py-6 flex justify-between items-center border-b border-slate-700">
+                <div className="flex items-center gap-4">
+                  <span className="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-black">Q{qIndex + 1}</span>
+                  <h3 className="text-xl font-bold text-white uppercase tracking-tighter">Problem Details</h3>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-3 bg-[#0f172a] px-4 py-2 rounded-xl border border-slate-700">
+                    <span className="text-[10px] font-black text-slate-500 uppercase">Points</span>
+                    <input type="number" className="w-12 bg-transparent outline-none font-bold text-emerald-400 text-lg" value={q.points} onChange={(e) => updateQuestion(qIndex, "points", e.target.value)} />
+                  </div>
+                  {contestData.questions.length > 1 && (
+                    <button type="button" onClick={() => removeQuestion(qIndex)} className="text-red-400 hover:text-red-500 transition-all"><Trash2 size={20}/></button>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-10 space-y-8">
+                <input type="text" placeholder="Title of the Problem" className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl text-xl font-bold focus:border-blue-500 outline-none" value={q.qTitle} onChange={(e) => updateQuestion(qIndex, "qTitle", e.target.value)} />
+                <textarea placeholder="Problem Description (Markdown supported)..." className="w-full bg-[#0f172a] border border-slate-700 p-5 rounded-2xl h-44 outline-none resize-none leading-relaxed" value={q.description} onChange={(e) => updateQuestion(qIndex, "description", e.target.value)} />
+
+                {/* TECH SPECS */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-slate-500 flex items-center gap-2"><Layout size={14}/> INPUT FORMAT</label>
+                    <textarea className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl h-32 outline-none text-xs" value={q.inputFormat} onChange={(e) => updateQuestion(qIndex, "inputFormat", e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-slate-500 flex items-center gap-2"><Zap size={14}/> OUTPUT FORMAT</label>
+                    <textarea className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl h-32 outline-none text-xs" value={q.outputFormat} onChange={(e) => updateQuestion(qIndex, "outputFormat", e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-slate-500 flex items-center gap-2"><ShieldCheck size={14}/> CONSTRAINTS</label>
+                    <textarea className="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl h-32 outline-none text-xs" value={q.constraints} onChange={(e) => updateQuestion(qIndex, "constraints", e.target.value)} />
+                  </div>
+                </div>
+
+                {/* TEST CASES */}
+                <div className="mt-6 pt-10 border-t border-slate-800">
+                  <div className="flex justify-between items-center mb-6">
+                    <h3 className="text-sm font-black text-slate-500 uppercase tracking-widest flex items-center gap-2"><AlertCircle size={16}/> Test Case Validation</h3>
+                    <button type="button" onClick={() => addTestCase(qIndex)} className="flex items-center gap-2 text-blue-400 hover:text-white hover:bg-blue-600 bg-blue-500/10 px-4 py-2 rounded-xl transition-all font-bold text-xs"><Plus size={16}/> ADD TEST CASE</button>
+                  </div>
+
+                  <div className="space-y-4">
+                    {q.testCases.map((tc, tcIndex) => (
+                      <div key={tcIndex} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#0f172a]/40 p-5 rounded-2xl border border-slate-800">
+                        <div className="md:col-span-4">
+                          <textarea placeholder="Input" className="w-full bg-[#0f172a] border border-slate-700 p-3 rounded-xl h-24 text-xs resize-none" value={tc.input} onChange={(e) => updateTestCase(qIndex, tcIndex, "input", e.target.value)} />
+                        </div>
+                        <div className="md:col-span-4">
+                          <textarea placeholder="Output" className="w-full bg-[#0f172a] border border-slate-700 p-3 rounded-xl h-24 text-xs resize-none" value={tc.output} onChange={(e) => updateTestCase(qIndex, tcIndex, "output", e.target.value)} />
+                        </div>
+                        <div className="md:col-span-2 flex flex-col items-center justify-center bg-slate-800/40 h-24 rounded-2xl border border-slate-700">
+                          <span className="text-[9px] font-black text-slate-500 mb-2 uppercase">Private?</span>
+                          <input type="checkbox" checked={tc.isHidden} className="w-6 h-6 accent-blue-600 cursor-pointer" onChange={(e) => updateTestCase(qIndex, tcIndex, "isHidden", e.target.checked)} />
+                        </div>
+                        <div className="md:col-span-2 flex justify-center">
+                          {q.testCases.length > 1 && (
+                            <button type="button" onClick={() => removeTestCase(qIndex, tcIndex)} className="p-4 bg-red-500/10 text-red-500 rounded-2xl hover:bg-red-500 hover:text-white transition-all"><Trash2 size={20}/></button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {/* FINAL SUBMIT */}
+          <div className="flex flex-col md:flex-row gap-6 mt-16">
+            <button type="button" onClick={addQuestion} className="flex-1 py-6 border-2 border-dashed border-slate-700 rounded-3xl text-slate-500 font-black text-lg hover:bg-slate-800/40 transition-all uppercase tracking-widest">+ NEW QUESTION</button>
+            <button type="submit" className="flex-[2] py-6 bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl font-black text-2xl shadow-2xl hover:scale-[1.01] transition-all uppercase flex items-center justify-center gap-4 tracking-tighter"><Rocket size={24}/> PUBLISH CHALLENGE</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default CreateContest;
+</file>
+
+<file path="src/components/Footer.jsx">
+import { FooterLinks, socialMedia } from "../constants";
+import styles, { layout } from "../styles";
+
+const Footer = () => {
+  return (
+    <footer className="flex flex-col items-center">
+      <section
+        className={`${layout.section} justify-evenly flex-wrap border-b-[1px] border-slate-300`}
+      >
+        {FooterLinks.map((footer) => {
+          return (
+            <div
+              key={footer.id}
+              className="flex flex-col flex-1 gap-3 ss:my-0 my-4 min-w-[150px] sm:mx-10 mx-5"
+            >
+              <p
+                className={`font-poppins font-normal text-slate-600 text-[15px]  text-start leading-[30.8px] uppercase tracking-widest`}
+              >
+                {footer.title}
+              </p>
+              <ul className="list-none mt-2 text-start leading-[28.8px] ">
+                {footer.links.map((link, index) => {
+                  return (
+                    <li
+                      key={index}
+                      className="text-gray-600 font-normal text-[14px] hover:text-green-600"
+                    >
+                      {link}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </section>
+      <div className="w-full flex sm:justify-end sm:mr-10 sm:pr-10 justify-center">
+        <section className="flex flex-col gap-2 items-end my-10">
+          <div className="flex flex-row md:mt-0 mt-6 justify-end items-end">
+            {socialMedia.map((media, index) => {
+              return (
+                <img
+                  key={media.id}
+                  src={media.icon}
+                  alt="SocialMedia"
+                  className={`w-[21px] h-[21px] object-contain cursor-pointer text-black text-end ${
+                    index !== socialMedia.length - 1 ? "mr-6" : "mr-0"
+                  }`}
+                />
+              );
+            })}
+          </div>
+          <p className="font-poppins font-normal text-end text-[14px] leading-[27px] text-slate-900">
+            Copyright &copy; 2023 HackerRank.
+          </p>
+          <p className="font-poppins font-normal text-end text-[12px] leading-[27px] text-slate-900">
+            Privacy policy
+          </p>
+        </section>
+      </div>
+    </footer>
+  );
+};
+export default Footer;
+</file>
+
+<file path="src/components/Hero.jsx">
+import styles from "../styles";
+import SignUpBTN from "./SignUpBTN";
+import Clients from "./Clients";
+import { Link } from "react-router-dom"; // 1. Add this import
+
+const Hero = () => {
+  return (
+    <section className="flex flex-col items-center justify-center mt-20 relative">
+      {/* Heading and paragraph */}
+      <div className="flex flex-col sm:w-[60%] w-[95%] sm:gap-10 gap-5 text-center"> 
+        {/* Added text-center above to align your text properly like the screenshot */}
+        <h2 className={`${styles.heading2}`}>
+          Skills speak louder <br className="sm:block hidden" /> than words
+        </h2>
+        <p className={`${styles.paragraph} sm:mx-auto sm:w-[95%] w-full`}>
+          We help companies develop the strongest tech teams around. We help
+          candidates sharpen their tech skills and pursue job opportunities.
+        </p>
+      </div>
+
+      {/* Buttons */}
+      <div className={`${styles.flexCenter} gap-7 my-5 mt-10`}>
+        {/* 2. Wrap your SignUpBTN in a Link to the signup route */}
+        <Link to="/signup">
+          <SignUpBTN text="Sign up" />
+        </Link>
+        
+        <button
+          type="button"
+          className="w-[8rem] sm:w-[10rem] border-[1px] border-black font-semibold font-poppins text-[14px] h-[40px] rounded-md hover:bg-black hover:text-white transition-all"
+        >
+          Request Demo
+        </button>
+      </div>
+
+      <p className={`${styles.paragraph} mt-10 mb-7 sm:px-0 px-5 text-center`}>
+        Over 40% of developers worldwide and 3,000 companies use HackerRank
+      </p>
+
+      {/* hero- images */}
+      <Clients />
+      
+      {/* Gradients */}
+      <div className="absolute bottom-0 left-0 w-[40%] h-[20%] green__gradient z-[-1]" />
+      <div className="absolute bottom-0 right-0 w-[40%] h-[20%] blue__gradient z-[-1]" />
+    </section>
+  );
+};
+
+export default Hero;
+</file>
+
+<file path="src/components/index.js">
+import StudentNavbar from "./StudentNavbar";
+import CompeteChoice from "./CompeteChoice";
+import Navbar from "./Navbar";
+import Hero from "./Hero";
+import Action from "./Action";
+import CodingPractice from "./CodingPractice";
+import CodingTests from "./CodingTests";
+import BinaryTree from "./BinaryTree";
+import Interview from "./Interview";
+import Company from "./Company";
+import Footer from "./Footer";
+import Login from "./Login";   // <--- New
+import Signup from "./Signup"; // <--- New
+import StudentDashboard from "./StudentDashboard"; 
+import RecruiterDashboard from "./RecruiterDashboard";
+import JoinContestPage from "./JoinContestPage";
+import SubmissionsPage from "./SubmissionsPage";
+import StudentProfile from "./StudentProfile";
+import { DarkModeProvider, useDarkMode } from "../DarkModeContext";
+import Leaderboard from "./Leaderboard";
+import Settings from "./Settings";
+
+export {
+  StudentNavbar,
+  CompeteChoice,
+  Navbar,
+  Hero,
+  Action,
+  CodingPractice,
+  CodingTests,
+  BinaryTree,
+  Interview,
+  Company,
+  Footer,
+  Login,
+  Signup,
+  StudentDashboard,
+  RecruiterDashboard,
+  JoinContestPage,
+  SubmissionsPage,
+  StudentProfile,
+  DarkModeProvider,
+  useDarkMode,
+  Leaderboard,
+  Settings
+};
+</file>
+
+<file path="src/components/Interview.jsx">
+import {
+  tool1,
+  tool2,
+  tool3,
+  tool4,
+  tool5,
+  tool6,
+  tool7,
+  interview,
+} from "../assets";
+import styles, { layout } from "../styles";
+import SignUpBTN from "./SignUpBTN";
+
+const Interview = () => {
+  return (
+    <section className="flex flex-col items-center justify-center  my-10 gap-8">
+      <p
+        className={`${styles.paragraph} text-slate-500 hover:text-green-600 mt-10`}
+      >
+        : : Technical interviews : :
+      </p>
+      <h2
+        className={`sm:${styles.heading3} ${styles.heading3_start} sm:px-0 px-5`}
+      >
+        Interview like it’s <span className="text-green-600">2023</span>
+      </h2>
+
+      <p
+        className={`${styles.paragraph} sm:w-[60%] w-[90%] text-slate-700 sm:text-center text-start`}
+      >
+        Ditch out of reach and out of touch interview questions about golf balls
+        and 747s — and turn off your clunky screen share for good. Code, create,
+        and collaborate with an IDE built to showcase real-world skills in a
+        real-world environment.
+      </p>
+      <SignUpBTN width="10rem" text="Learn more" />
+
+      <div className="flex flex-row justify-between items-center gap-[75px] flex-wrap my-4 mb-4 sm:px-0 px-5 group w-[90%] h-10">
+        <img
+          src={tool1}
+          alt="tool1"
+          className="transition-all duration-1000 transform  hidden group-hover:translate-y-0 group-hover:block"
+        />
+        <img
+          src={tool2}
+          alt="tool2"
+          className="transition-all duration-1000 transform  hidden group-hover:translate-y-0 group-hover:block"
+        />
+        <img
+          src={tool3}
+          alt="tool3"
+          className="transition-all duration-1000 transform  hidden group-scroll:translate-y-0 group-hover:block"
+        />
+        <img
+          src={tool4}
+          alt="tool4"
+          className="transition-all duration-1000 transform  hidden group-hover:translate-y-0 group-hover:block"
+        />
+        <img
+          src={tool5}
+          alt="tool5"
+          className="transition-all duration-1000 transform  hidden group-hover:translate-y-0 group-hover:block"
+        />
+        <img
+          src={tool6}
+          alt="tool6"
+          className="transition-all duration-1000 transform  hidden group-hover:translate-y-0 group-hover:block"
+        />
+        <img
+          src={tool7}
+          alt="tool7"
+          className="transition-all duration-1000 transform  hidden group-hover:translate-y-0 group-hover:block"
+        />
+      </div>
+
+      <div className="flex justify-center">
+        <img
+          src={interview}
+          alt="Interview"
+          className="w-[85%] h-[60%] object-contain"
+        />
+      </div>
+    </section>
+  );
+};
+export default Interview;
+</file>
+
+<file path="src/components/JoinContestPage.jsx">
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import StudentNavbar from "./StudentNavbar";
+
+const JoinContestPage = () => {
+  const [inviteLink, setInviteLink] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleJoin = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      // Hits your backend to see if this link exists in your DB
+      const res = await axios.post("http://localhost:3001/api/verify-contest", { link: inviteLink });
+      
+      if (res.data.success) {
+        // Redirects to the Test Page with the ID from the database
+        navigate(`/test/${res.data.contestId}`);
+      }
+    } catch (err) {
+      setError("Invalid Link. Please check the URL provided by the recruiter.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    // Updated background for Dark Mode support
+    <div className="min-h-screen bg-gray-100 dark:bg-[#0e141e] text-gray-900 dark:text-white font-poppins transition-colors duration-300">
+      <StudentNavbar />
+      
+      <div className="max-w-4xl mx-auto pt-20 px-6">
+        {/* Updated card colors */}
+        <div className="bg-white dark:bg-[#1c2635] p-10 rounded-xl border border-gray-200 dark:border-gray-800 shadow-2xl">
+          <h1 className="text-3xl font-bold mb-2">Join a Contest</h1>
+          <p className="text-gray-500 dark:text-gray-400 mb-8">
+            Enter the invitation link or contest code provided by your recruiter to start the assessment.
+          </p>
+          
+          <div className="space-y-6">
+            <div>
+              <label className="block text-sm font-semibold text-gray-600 dark:text-gray-300 mb-2">
+                Contest Invitation Link / Code
+              </label>
+              <input 
+                type="text" 
+                placeholder="https://hackerrank.com/test/a1b2c3d4..." 
+                className="w-full bg-gray-50 dark:bg-[#0e141e] border border-gray-300 dark:border-gray-700 p-4 rounded-md outline-none focus:border-[#068932] transition-all text-green-600 dark:text-green-400 font-mono"
+                value={inviteLink}
+                onChange={(e) => setInviteLink(e.target.value)}
+              />
+              {error && <p className="text-red-500 text-xs mt-2 font-medium">{error}</p>}
+            </div>
+
+            <div className="bg-blue-50 dark:bg-[#253245] p-4 rounded-md border-l-4 border-yellow-500">
+              <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                <strong>Important:</strong> By joining this contest, your activity will be monitored for plagiarism using AI. Ensure you do not navigate away from the test tab.
+              </p>
+            </div>
+
+            <button 
+              onClick={handleJoin}
+              className={`w-full py-4 rounded-md font-bold text-lg transition-all ${
+                inviteLink && !loading ? 'bg-[#068932] hover:bg-[#057028] text-white shadow-lg' : 'bg-gray-300 dark:bg-gray-700 text-gray-500 cursor-not-allowed'
+              }`}
+              disabled={!inviteLink || loading}
+            >
+              {loading ? "Verifying..." : "Enter Contest"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default JoinContestPage;
+</file>
+
+<file path="src/components/Leaderboard.jsx">
+import React from "react";
+import StudentNavbar from "./StudentNavbar";
+
+const Leaderboard = () => {
+  const players = [
+    { rank: 1, name: "Lahari Pedada", score: 985, college: "VMTW" },
+    { rank: 2, name: "Swaroop", score: 942, college: "BPHC" },
+    { rank: 3, name: "Pranathi", score: 890, college: "VMTW" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-[#0e141e] text-gray-900 dark:text-white font-poppins transition-colors">
+      <StudentNavbar />
+      <div className="max-w-4xl mx-auto p-8">
+        <h1 className="text-3xl font-bold mb-6">🏆 Global Leaderboard</h1>
+        <div className="bg-white dark:bg-[#1c2635] rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden shadow-lg">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-gray-100 dark:bg-[#121926] text-gray-500 uppercase font-bold">
+              <tr>
+                <th className="px-6 py-4">Rank</th>
+                <th className="px-6 py-4">User</th>
+                <th className="px-6 py-4 text-right">Rating</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+              {players.map((p) => (
+                <tr key={p.rank} className="hover:bg-blue-50 dark:hover:bg-[#253141] transition-colors">
+                  <td className="px-6 py-4 font-bold text-blue-600">#{p.rank}</td>
+                  <td className="px-6 py-4">
+                    <div className="font-bold">{p.name}</div>
+                    <div className="text-xs text-gray-400">{p.college}</div>
+                  </td>
+                  <td className="px-6 py-4 text-right font-mono font-bold text-green-600">{p.score}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Leaderboard;
+</file>
+
+<file path="src/components/Login.jsx">
+import { useState } from "react";
+import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+
+const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    
+    try {
+      // Send cleaned data to backend
+      const res = await axios.post("http://localhost:3001/api/login", { 
+        email: email.trim().toLowerCase(), 
+        password 
+      });
+      
+      if (res.data.Login) {
+        const { role, name, email: dbEmail } = res.data;
+
+        // SAVE DATA: This is what StudentProfile and Navbar will read
+        localStorage.setItem("userEmail", res.data.email);
+        localStorage.setItem("userName", res.data.name);
+        localStorage.setItem("userRole", res.data.role);
+
+        // REDIRECT based on role
+        if (role === "recruiter") {
+          navigate("/recruiter-dashboard");
+        } else {
+          navigate("/compete"); 
+        }
+      }
+    } catch (err) {
+      console.error("Login Error:", err.response?.data || err.message);
+      alert(err.response?.data?.message || "Invalid email or password.");
+    }
+  };
+
+  return (
+    <div className="flex h-screen bg-white font-poppins">
+      <div className="w-full md:w-1/2 flex flex-col justify-center items-center p-10">
+        <div className="w-full max-w-md border border-gray-200 p-8 rounded-xl shadow-sm">
+          <h2 className="text-2xl font-bold mb-6 text-gray-800">Login to HackerRank</h2>
+          
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="text-xs font-bold text-gray-500 uppercase">Email Address</label>
+              <input 
+                type="email" 
+                placeholder="name@example.com" // FIXED: No longer hardcoded
+                className="w-full border p-3 rounded-md mt-1 outline-[#068932]" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-gray-500 uppercase">Password</label>
+              <input 
+                type="password" 
+                placeholder="••••••••" 
+                className="w-full border p-3 rounded-md mt-1 outline-[#068932]" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            <button type="submit" className="w-full bg-[#068932] text-white py-3 rounded-md font-bold hover:bg-[#057028] transition-all mt-2">
+              Login
+            </button>
+          </form>
+          
+          <p className="mt-6 text-sm text-center">
+            Don't have an account? <Link to="/signup" className="text-blue-600 font-semibold">Sign up</Link>
+          </p>
+        </div>
+      </div>
+      <div className="hidden md:flex w-1/2 bg-[#f3f7f7] justify-center items-center p-20">
+        <h2 className="text-3xl font-bold text-gray-800 text-center">HackerRank powers one assessment every 8 seconds.</h2>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
+</file>
+
+<file path="src/components/Navbar.jsx">
+import { logo } from "../assets";
+import SignUpBTN from "./SignUpBTN";
+import { useState } from "react";
+import { NavLinks } from "../constants";
+import { navIcon, close } from "../assets";
+import { Link } from "react-router-dom"; // 1. Import Link
+
+const Navbar = () => {
+  const [toggle, setToggle] = useState(false);
+
+  return (
+    <section className="flex flex-col w-full z-[99]">
+      {/* Upper bar with Login */}
+      <div className="sm:flex flex-row justify-end items-center gap-5 bg-black text-dimWhite w-full h-[43px] hidden">
+        <a href="#" className="hover:text-green-600">
+          Contact Us
+        </a>
+        <div className="border-l-dimWhite border-l-2 h-[20px]" />
+        
+        {/* 2. Update Login to use Link */}
+        <Link to="/login" className="mr-10 hover:text-green-600">
+          Login
+        </Link>
+      </div>
+
+      {/* Main Menu Bar */}
+      <nav className={`sticky top-5 left-0 w-full bg-white z-50 shadow-md py-3`}>
+        <div className="sm:flex flex-row justify-around items-center h-[50px] mt-3">
+          <div className="sm:w-[170px] w-[200px] sm:p-0 p-3">
+            {/* 3. Make logo click back to Home */}
+            <Link to="/">
+              <img src={logo} alt="Logo" />
+            </Link>
+          </div>
+
+          <div className="sm:flex flex-row justify-between items-center gap-5 hidden">
+            <a href="#" className="font-poppins font-semibold px-3 text-[14px] hover:text-green-600">Products</a>
+            <a href="#" className="font-poppins font-semibold px-3 text-[14px] hover:text-green-600">Resources</a>
+            <a href="#" className="font-poppins font-semibold px-3 text-[14px] hover:text-green-600">Solutions</a>
+            <a href="#" className="font-poppins font-semibold px-3 text-[14px] hover:text-green-600">Pricing</a>
+          </div>
+
+          <div className="sm:flex flex-row justify-between items-center gap-5 hidden">
+            <a href="#" className="font-poppins font-semibold px-3 text-[14px] hover:text-green-600">For candidates</a>
+            <div className="border-l-black border-l-2 h-[20px]" />
+            <a href="#" className="font-poppins font-semibold px-3 text-[14px] hover:text-green-600">Request Demo</a>
+            
+            {/* 4. Update Sign up Button to use Link */}
+            <Link to="/signup">
+              <SignUpBTN width={"80px"} text={"Sign up"} />
+            </Link>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        <div className="sm:hidden flex flex-1 justify-end items-center absolute top-6 right-10">
+          <img
+            src={toggle ? close : navIcon}
+            alt="Menu bar"
+            className="w-[28px] h-[28px] object-contain"
+            onClick={() => setToggle((prev) => !prev)}
+          />
+          <div className={`${toggle ? "flex" : "hidden"} p-6 bg-black-gradient absolute top-6 right-0 mx-4 my-2 min-w-[140px] rounded-xl bg-primary`}>
+            <ul className="list-none justify-end items-center">
+              {NavLinks.map((link, index) => (
+                <li key={link.id} className={`font-poppins cursor-pointer text-[16px] text-white ${index === NavLinks.length - 1 ? "mb-0" : "mb-2"}`}>
+                  <a href={`#${link.id}`}>{link.title}</a>
+                </li>
+              ))}
+              {/* 5. Mobile Login/Signup Links */}
+              <li className="mt-4 border-t pt-2">
+                 <Link to="/login" className="text-white block mb-2">Login</Link>
+                 <Link to="/signup" className="text-green-400 block">Sign up</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </section>
+  );
+};
+
+export default Navbar;
+</file>
+
+<file path="src/components/PreviousContests.jsx">
+
+</file>
+
+<file path="src/components/QuestionsList.jsx">
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { FaCode, FaCheckCircle } from "react-icons/fa";
+
+const QuestionsList = ({ testID }) => {
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchQuestions = async () => {
+      try {
+        const res = await axios.get(`http://localhost:3001/api/contest-questions/${testID}`);
+        setQuestions(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching questions:", err);
+        setLoading(false);
+      }
+    };
+    if (testID) fetchQuestions();
+  }, [testID]);
+
+  if (loading) return <p className="text-gray-500">Loading questions...</p>;
+
+  return (
+    <div className="space-y-6 animate-fadeIn">
+      {questions.length > 0 ? (
+        questions.map((q, index) => (
+          <div key={q.questionID || index} className="bg-white dark:bg-gray-800 border rounded-xl p-6 shadow-sm">
+            <div className="flex justify-between items-start mb-4">
+              <div>
+                <span className="text-xs font-bold text-[#068932] uppercase tracking-wider">Question {index + 1}</span>
+                <h3 className="text-xl font-bold dark:text-white mt-1">{q.title}</h3>
+              </div>
+              <span className="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md text-sm font-mono dark:text-gray-300">
+                {q.points || 100} Points
+              </span>
+            </div>
+
+            <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
+              {q.problem_statement}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <p className="text-xs font-bold text-gray-400 uppercase mb-2">Sample Input</p>
+                <pre className="text-xs font-mono dark:text-green-400">{q.sample_input || "None"}</pre>
+              </div>
+              <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <p className="text-xs font-bold text-gray-400 uppercase mb-2">Sample Output</p>
+                <pre className="text-xs font-mono dark:text-blue-400">{q.sample_output || "None"}</pre>
+              </div>
+            </div>
+          </div>
+        ))
+      ) : (
+        <div className="text-center py-10 border-2 border-dashed rounded-xl">
+          <p className="text-gray-500">No questions added to this contest yet.</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default QuestionsList;
+</file>
+
+<file path="src/components/RecruiterDashboard.jsx">
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { Link } from "react-router-dom";
+import RecruiterNavbar from "./RecruiterNavbar";
+
+const RecruiterDashboard = () => {
+  const [tests, setTests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const recruiterEmail = localStorage.getItem("userEmail");
+
+  useEffect(() => {
+    if (!recruiterEmail) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchTests = async () => {
+      try {
+        // This calls the API we just fixed with the correct column names
+        const res = await axios.get(`http://localhost:3001/api/recruiter/tests/${recruiterEmail}`);
+        setTests(res.data); 
+      } catch (err) {
+        console.error("Error fetching tests", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTests();
+  }, [recruiterEmail]);
+
+  if (loading) {
+    return (
+      <div className="bg-white dark:bg-gray-900 min-h-screen flex items-center justify-center">
+        <div className="text-xl font-semibold dark:text-white animate-pulse">Loading your contests...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white dark:bg-gray-900 min-h-screen text-black dark:text-white transition-colors duration-300">
+      <RecruiterNavbar />
+      
+      <div className="p-8">
+        <header className="flex justify-between items-center mb-8">
+          <h1 className="text-3xl font-bold">Recruiter Console</h1>
+          <Link 
+            to="/create-contest" 
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-all"
+          >
+            + Create New Contest
+          </Link>
+        </header>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tests && tests.length > 0 ? (
+            tests.map((test) => (
+              <div 
+                key={test.testID} 
+                className="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-green-500 dark:hover:border-green-500 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex justify-between items-start mb-4">
+                    {/* FIXED: Using test.title from your MySQL table */}
+                    <h3 className="text-xl font-bold truncate pr-2">{test.title}</h3>
+                    
+                    {/* FIXED: Dynamic Status based on the SQL 'CASE' we wrote */}
+                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${
+                      test.status === 'Active' ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' :
+                      test.status === 'Upcoming' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300' :
+                      'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+                    }`}>
+                      {test.status}
+                    </span>
+                  </div>
+    
+                  {/* FIXED: Mapping dates correctly */}
+                  <p className="text-gray-500 dark:text-gray-400 text-xs mb-2">
+                    Starts: {new Date(test.startTime).toLocaleString()}
+                  </p>
+
+                  <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-300 mb-6">
+                    <div className="flex items-center gap-1">
+                      <span>⏱️</span> {test.duration} mins
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-2 mt-auto">
+                  <Link 
+                    to={`/edit-test/${test.testID}`} 
+                    className="flex-1 text-center py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
+                  >
+                    Edit
+                  </Link>
+                  <Link 
+                    to={`/view-results/${test.testID}`} 
+                    className="flex-1 text-center py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-semibold transition-colors"
+                  >
+                    View Results
+                  </Link>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="col-span-full py-20 text-center border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl">
+              <p className="text-gray-500 dark:text-gray-400 text-lg">No contests found for this account.</p>
+              <Link to="/create-contest" className="text-green-500 hover:underline mt-2 inline-block">
+                Create your first contest now
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RecruiterDashboard;
+</file>
+
+<file path="src/components/RecruiterNavbar.jsx">
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+const RecruiterNavbar = () => {
+  // 1. Logic for Dark Mode
+  const [isDark, setIsDark] = useState(true);
+  
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDark]);
+
+  // 2. Logic for Profile Dropdown
+  const [showProfile, setShowProfile] = useState(false);
+  const navigate = useNavigate();
+  const userEmail = localStorage.getItem("userEmail");
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/login");
+  };
+
+  return (
+    <nav className="flex justify-between items-center px-8 py-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 transition-all">
+      <div className="text-2xl font-bold text-green-500">HackerRank <span className="text-gray-400 text-sm">Recruiter</span></div>
+      
+      <div className="flex items-center gap-6">
+        {/* THE DARK MODE BUTTON */}
+        <button 
+          onClick={() => setIsDark(!isDark)}
+          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-xl"
+        >
+          {isDark ? "☀️" : "🌙"}
+        </button>
+
+        {/* THE PROFILE BUTTON */}
+        <div className="relative">
+          <button 
+            onClick={() => setShowProfile(!showProfile)}
+            className="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center font-bold text-white border-2 border-transparent hover:border-green-400 transition-all"
+          >
+            {userEmail ? userEmail.charAt(0).toUpperCase() : "R"}
+          </button>
+
+          {/* THE ACTUAL DROPDOWN MENU */}
+          {showProfile && (
+            <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl border border-gray-200 dark:border-gray-600 z-50">
+              <div className="p-3 border-b border-gray-100 dark:border-gray-600">
+                <p className="text-xs text-gray-400">Recruiter Account</p>
+                <p className="text-sm font-semibold truncate">{userEmail}</p>
+              </div>
+              <button onClick={handleLogout} className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-50 dark:hover:bg-gray-600 rounded-b-lg">
+                Logout
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default RecruiterNavbar;
+</file>
+
+<file path="src/components/Settings.jsx">
+import React from "react";
+import StudentNavbar from "./StudentNavbar";
+
+const Settings = () => {
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-[#0e141e] text-gray-900 dark:text-white transition-colors">
+      <StudentNavbar />
+      <div className="max-w-2xl mx-auto p-8">
+        <h1 className="text-2xl font-bold mb-8">Account Settings</h1>
+        
+        <div className="space-y-6">
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800">
+            <h3 className="font-bold mb-4">Profile Visibility</h3>
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-gray-500">Allow recruiters to see your profile</p>
+              <input type="checkbox" className="w-5 h-5 accent-green-500" defaultChecked />
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800">
+            <h3 className="font-bold mb-4 text-red-500">Danger Zone</h3>
+            <button className="text-sm bg-red-100 dark:bg-red-900/30 text-red-600 px-4 py-2 rounded hover:bg-red-600 hover:text-white transition-all">
+              Delete Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Settings;
+</file>
+
+<file path="src/components/Signup.jsx">
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+
+const Signup = () => {
+  const navigate = useNavigate();
+  const [role, setRole] = useState("student"); 
+  const [formData, setFormData] = useState({ 
+    firstName: "", lastName: "", email: "", password: "", confirmPassword: "" 
+  });
+  const [isFormValid, setIsFormValid] = useState(false);
+
+  // Validation Logic: Activates the button only when inputs are correct
+  useEffect(() => {
+    const { firstName, lastName, email, password, confirmPassword } = formData;
+    const isEmailValid = email.includes("@") && email.includes(".");
+    const isPasswordMatch = password === confirmPassword && password.length >= 6;
+    
+    if (firstName && lastName && isEmailValid && isPasswordMatch) {
+      setIsFormValid(true);
+    } else {
+      setIsFormValid(false);
+    }
+  }, [formData]);
+
+  const handleSignup = async (e) => {
+    e.preventDefault();
+    try {
+        // Explicitly mapping the data to send to the backend
+        await axios.post("http://localhost:3001/api/register", { 
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            email: formData.email,
+            password: formData.password,
+            role: role 
+        });
+        alert("Account created successfully!");
+        navigate("/login");
+    } catch (err) {
+      if (err.response && err.response.status === 409) {
+        alert("This email is already registered. Please Login instead!");
+        navigate("/login");
+      } else {
+        alert("Error connecting to server.");
+      }
+    }
+  };
+
+  return (
+    <div className="h-screen bg-white font-poppins p-10">
+      <div className="flex justify-between items-center mb-10">
+        <img src="/src/assets/logo.png" alt="logo" className="h-8" />
+        <Link to="/login" className="border px-6 py-2 rounded-md hover:bg-gray-100">Login</Link>
+      </div>
+
+      <div className="flex">
+        <div className="w-1/2">
+          <h1 className="text-4xl font-bold mb-2">Start your free trial</h1>
+          <p className="text-gray-500 mb-6">Sign up with your work email.</p>
+
+          {/* Role Selection Cards */}
+          <div className="flex gap-4 mb-6">
+            <div onClick={() => setRole("student")} 
+              className={`flex-1 p-4 border rounded-md cursor-pointer transition-all ${role === 'student' ? 'border-blue-600 bg-blue-50 shadow-md' : 'border-gray-200'}`}>
+              <p className="font-bold text-sm text-gray-800">Student</p>
+              <p className="text-xs text-gray-500">I want to take tests.</p>
+            </div>
+            <div onClick={() => setRole("recruiter")} 
+              className={`flex-1 p-4 border rounded-md cursor-pointer transition-all ${role === 'recruiter' ? 'border-blue-600 bg-blue-50 shadow-md' : 'border-gray-200'}`}>
+              <p className="font-bold text-sm text-gray-800">Recruiter</p>
+              <p className="text-xs text-gray-500">I want to create tests.</p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSignup} className="max-w-md space-y-4">
+            <div className="flex gap-4">
+              <input type="text" placeholder="First name" className="w-1/2 border p-3 rounded-md outline-blue-400" 
+                onChange={(e) => setFormData({...formData, firstName: e.target.value})} />
+              <input type="text" placeholder="Last name" className="w-1/2 border p-3 rounded-md outline-blue-400" 
+                onChange={(e) => setFormData({...formData, lastName: e.target.value})} />
+            </div>
+
+            <input type="email" placeholder="Work email address" className="w-full border p-3 rounded-md outline-blue-400" 
+              onChange={(e) => setFormData({...formData, email: e.target.value})} />
+
+            <input type="password" placeholder="Password" className="w-full border p-3 rounded-md outline-blue-400" 
+              onChange={(e) => setFormData({...formData, password: e.target.value})} />
+
+            <input type="password" placeholder="Confirm Password" className="w-full border p-3 rounded-md outline-blue-400" 
+              onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})} />
+
+            <button type="submit" disabled={!isFormValid}
+              className={`w-full py-3 rounded-md font-bold transition-all duration-300 ${
+                isFormValid ? 'bg-blue-600 text-white shadow-lg' : 'bg-[#d1d3e2] text-white cursor-not-allowed'
+              }`}>
+              Sign up
+            </button>
+          </form>
+        </div>
+        
+        <div className="w-1/2 flex justify-center items-center">
+            <div className="bg-blue-50 w-80 h-80 rounded-full flex items-center justify-center">
+              <span className="text-6xl">📝</span>
+            </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+export default Signup;
+</file>
+
+<file path="src/components/SignUpBTN.jsx">
+const SignUpBTN = ({ text, width }) => {
+  return (
+    <button 
+      className={`bg-[#068932] text-white font-poppins font-bold rounded-md hover:bg-[#05732a] transition-all duration-200 text-[14px] h-[40px] shadow-sm`}
+      style={{ width: width || "100%" }}
+    >
+      {text}
+    </button>
+  );
+};
+
+export default SignUpBTN;
+</file>
+
+<file path="src/components/StudentDashboard.jsx">
+import React, { useState } from "react";
+import axios from "axios";
+import { StudentNavbar } from "../components"; // Using your official Navbar
+import styles from "../styles";
+
+const StudentDashboard = () => {
+  const [code, setCode] = useState("");
+  const [language, setLanguage] = useState("python3");
+  const userName = localStorage.getItem("userName") || "Student";
+
+  const handleSubmitCode = async () => {
+    try {
+      await axios.post("http://localhost:3001/api/submit", {
+        user_id: 1, 
+        code_content: code,
+        language: language
+      });
+      alert("Submission Successful! AST Analysis in progress...");
+    } catch (err) {
+      alert("Error connecting to backend.");
+    }
+  };
+
+  return (
+    <div className="bg-[#0e141e] min-h-screen text-white font-poppins">
+      <StudentNavbar /> 
+      
+      {/* Use styles.flexCenter and padding here */}
+      <div className={`${styles.paddingX} ${styles.flexCenter} mt-10`}>
+        <div className={styles.boxWidth}>
+          <header className="mb-10">
+            {/* Using your custom heading styles */}
+            <h1 className="text-3xl font-bold">Welcome, {userName}!</h1>
+            <p className="text-gray-400 mt-2">Pick a challenge and start coding.</p>
+          </header>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Left Side: The Editor Area */}
+            <div className="lg:col-span-2 bg-[#1c2635] p-6 rounded-lg border border-gray-800 shadow-xl">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-lg font-semibold text-white">Technical Assessment</h2>
+                <select 
+                  className="bg-[#0e141e] text-white border border-gray-700 p-2 rounded-md outline-none focus:border-green-500"
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value)}
+                >
+                  <option value="python3">Python 3</option>
+                  <option value="c">C Language</option>
+                  <option value="javascript">JavaScript</option>
+                </select>
+              </div>
+
+              <textarea 
+                className="w-full h-80 p-4 font-mono text-sm border-none rounded-md bg-[#0e141e] text-green-400 outline-none resize-none"
+                placeholder="# Enter your solution here..."
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+              />
+
+              <button 
+                onClick={handleSubmitCode}
+                className="mt-6 bg-[#2ec866] text-[#0e141e] px-10 py-3 rounded-md font-bold hover:bg-[#1ba94c] transition-all"
+              >
+                Run Plagiarism Check
+              </button>
+            </div>
+
+            {/* Right Side: Quick Stats/Prep Kits */}
+            <div className="space-y-6">
+              <div className="bg-[#1c2635] p-6 rounded-lg border border-gray-800">
+                <h3 className="font-bold text-[#2ec866] mb-2">Preparation Kits</h3>
+                <p className="text-sm text-gray-400">Get 1-week preparation kits to ace your interviews.</p>
+              </div>
+              <div className="bg-[#1c2635] p-6 rounded-lg border border-gray-800">
+                <h3 className="font-bold text-[#45a2f8] mb-2">Your Certifications</h3>
+                <p className="text-sm text-gray-400">You have active badges in C and Python.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default StudentDashboard;
+</file>
+
+<file path="src/components/StudentNavbar.jsx">
+import React, { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useDarkMode } from "../DarkModeContext";
+
+const StudentNavbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isDarkMode, setIsDarkMode } = useDarkMode();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // 1. DYNAMIC USER DATA (Hardcoded fallback to "Lahari")
+  const [userName, setUserName] = useState("Lahari");
+  const [userEmail, setUserEmail] = useState("lahari@vmtw.edu.in");
+
+  useEffect(() => {
+    const storedName = localStorage.getItem("userName");
+    const storedEmail = localStorage.getItem("userEmail");
+    if (storedName) setUserName(storedName);
+    if (storedEmail) setUserEmail(storedEmail);
+  }, []);
+
+  const activeTab = location.pathname;
+
+  const handleLogout = () => {
+    localStorage.clear(); // Clears name, email, and role
+    navigate("/login");
+  };
+
+  return (
+    <nav className="flex justify-between items-center px-10 py-3 bg-[#1c2635] border-b border-gray-800 sticky top-0 z-50 shadow-md transition-colors">
+      
+      {/* LEFT SECTION: Logo & Nav Links */}
+      <div className="flex items-center gap-12">
+        {/* Logo */}
+        <Link to="/student-dashboard" className="text-2xl font-black text-white tracking-tighter flex items-center gap-1">
+          HackerRank <span className="text-[#2ec866]">|</span>
+        </Link>
+
+        {/* Navigation Links */}
+        <ul className="flex gap-8 pt-2">
+          <li>
+            <a 
+              href="https://www.hackerrank.com/dashboard" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[#b7bcbe] hover:text-white transition-all text-[15px] font-medium"
+            >
+              Prepare
+            </a>
+          </li>
+          <li>
+            <a 
+              href="https://www.hackerrank.com/skills-verification" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-[#b7bcbe] hover:text-white transition-all text-[15px] font-medium"
+            >
+              Certify
+            </a>
+          </li>
+          <li>
+            <Link 
+              to="/compete" 
+              className={`pb-2 text-[15px] font-medium transition-all ${
+                activeTab === "/compete" ? "text-white border-b-4 border-[#2ec866]" : "text-[#b7bcbe] hover:text-white border-b-4 border-transparent"
+              }`}
+            >
+              Compete
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      {/* RIGHT SECTION: Profile & Dropdown */}
+      <div className="relative">
+        <div 
+          className="flex items-center gap-3 cursor-pointer group"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          {/* Avatar Icon */}
+          <div className="w-8 h-8 rounded bg-[#4a148c] flex items-center justify-center font-bold text-xs text-white uppercase shadow-lg overflow-hidden border border-gray-700">
+            {userName.charAt(0)}
+          </div>
+          
+          {/* Name Display */}
+          <span className="text-gray-400 text-xs group-hover:text-white transition-colors uppercase tracking-widest font-bold flex items-center gap-1">
+            {userName} <span className="text-[10px] opacity-60">{isMenuOpen ? "▲" : "▼"}</span>
+          </span>
+        </div>
+
+        {/* --- ADAPTIVE DROPDOWN MENU --- */}
+        {isMenuOpen && (
+          <div className="absolute top-12 right-0 w-64 bg-white dark:bg-[#1c2635] border border-gray-200 dark:border-gray-800 rounded-lg shadow-2xl py-2 flex flex-col text-gray-700 dark:text-[#b7bcbe] animate-in fade-in zoom-in duration-200">
+            
+            {/* User Info Header */}
+            <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
+              <p className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Logged in as</p>
+              <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{userEmail}</p>
+            </div>
+
+            {/* Hackos Badge */}
+            <div className="px-4 py-3">
+              <div className="bg-[#4a90e2] text-white text-center py-2 rounded text-xs font-bold shadow-inner">
+                Hackos: 502
+              </div>
+            </div>
+
+            <div className="flex flex-col text-sm">
+              <Link 
+                to="/profile" 
+                className="px-4 py-3 hover:bg-gray-100 dark:hover:bg-[#2d3a4f] hover:text-blue-600 dark:hover:text-white border-l-4 border-transparent hover:border-[#2ec866] transition-all"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Profile
+              </Link>
+              
+              {/* DARK MODE TOGGLE */}
+              <div 
+                className="px-4 py-3 flex justify-between items-center hover:bg-gray-100 dark:hover:bg-[#2d3a4f] cursor-pointer"
+                onClick={() => setIsDarkMode(!isDarkMode)}
+              >
+                <div className="flex items-center gap-2">
+                  <span>Dark Mode</span>
+                  <span className="bg-blue-600 text-[9px] px-1.5 py-0.5 rounded text-white uppercase font-black">Beta</span>
+                </div>
+                
+                {/* Toggle Switch UI */}
+                <div className={`w-8 h-4 rounded-full relative transition-colors ${isDarkMode ? "bg-[#2ec866]" : "bg-gray-400"}`}>
+                  <div className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all shadow-sm ${isDarkMode ? "right-1" : "left-1"}`}></div>
+                </div>
+              </div>
+
+              <Link to="/leaderboard" className="px-4 py-3 hover:bg-gray-100 dark:hover:bg-[#2d3a4f]" onClick={() => setIsMenuOpen(false)}>Leaderboard</Link>
+              <Link to="/settings" className="px-4 py-3 hover:bg-gray-100 dark:hover:bg-[#2d3a4f]" onClick={() => setIsMenuOpen(false)}>Settings</Link>
+              <Link to="/submissions" className="px-4 py-3 hover:bg-gray-100 dark:hover:bg-[#2d3a4f] border-b border-gray-100 dark:border-gray-800" onClick={() => setIsMenuOpen(false)}>Submissions</Link>
+              
+              <button 
+                onClick={handleLogout}
+                className="px-4 py-4 text-left hover:bg-red-50 dark:hover:bg-red-900/10 text-red-500 hover:text-red-600 transition-colors font-bold"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default StudentNavbar;
+</file>
+
+<file path="src/components/StudentProfile.jsx">
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import StudentNavbar from "./StudentNavbar";
+
+const StudentProfile = () => {
+  const [dbUser, setDbUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const userEmail = localStorage.getItem("userEmail");
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const res = await axios.get(`http://localhost:3001/api/user/${userEmail}`);
+        setDbUser(res.data);
+      } catch (err) {
+        console.error("Error fetching user data:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (userEmail) fetchUserData();
+    else setLoading(false);
+  }, [userEmail]);
+
+  if (loading) return (
+    <div className="min-h-screen bg-white dark:bg-[#0e141e] text-gray-900 dark:text-white flex items-center justify-center font-poppins">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-10 h-10 border-4 border-[#2ec866] border-t-transparent rounded-full animate-spin"></div>
+        <p className="font-bold tracking-widest text-xs uppercase">Loading Profile...</p>
+      </div>
+    </div>
+  );
+
+  if (!dbUser) return (
+    <div className="min-h-screen bg-white dark:bg-[#0e141e] text-gray-900 dark:text-white flex items-center justify-center font-poppins">
+      <div className="text-center">
+        <h2 className="text-2xl font-bold mb-2">User not found</h2>
+        <p className="text-gray-500 mb-6">Please log in again to access your profile.</p>
+        <a href="/login" className="bg-[#2ec866] px-6 py-2 rounded font-bold text-white">Go to Login</a>
+      </div>
+    </div>
+  );
+
+  const name = dbUser.name || "Student";
+  const email = dbUser.email || userEmail;
+  const username = `@${name.replace(/\s+/g, '').toLowerCase()}`;
+
+  return (
+    <div className="min-h-screen bg-gray-100 dark:bg-[#0e141e] text-gray-900 dark:text-white font-poppins pb-20 transition-colors duration-300">
+      <StudentNavbar />
+      
+      <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 p-8">
+        
+        {/* LEFT SIDEBAR */}
+        <div className="md:col-span-3 space-y-6">
+          {/* Profile Card */}
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800 relative shadow-sm">
+             <button className="absolute top-4 right-4 text-gray-400 text-xs hover:text-blue-500">📝</button>
+             <div className="flex flex-col items-center">
+              <div className="w-20 h-20 bg-[#4a148c] rounded-full mb-4 flex items-center justify-center text-3xl shadow-lg border-2 border-gray-200 dark:border-gray-700 font-bold text-white">
+                {name.charAt(0).toUpperCase()}
+              </div>
+              <h2 className="text-xl font-bold text-center">{name} <span className="text-sm font-normal text-gray-400">IN</span></h2>
+              <p className="text-gray-500 dark:text-gray-400 text-xs mt-1 lowercase">{username}</p>
+            </div>
+          </div>
+
+          {/* Info Card */}
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
+            <h3 className="text-[11px] font-bold uppercase text-gray-400 mb-6 tracking-widest">Personal Information</h3>
+            <div className="space-y-4 text-[13px] text-gray-600 dark:text-gray-300">
+              <div className="flex items-center gap-3">
+                <span className="text-gray-400">📧</span>
+                <span className="truncate">{email}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-gray-400">📍</span>
+                <span>Hyderabad, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT CONTENT */}
+        <div className="md:col-span-9 space-y-6">
+          
+          {/* 1. Profile Strength Banner */}
+          <div className="p-6 rounded-lg border border-blue-200 dark:border-[#2e4a8a] flex justify-between items-center bg-gradient-to-r from-blue-50 to-white dark:from-[#1c2635] dark:to-[#162130]">
+            <div>
+              <p className="text-[10px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-tighter">Complete your profile</p>
+              <h3 className="text-lg font-bold mt-1">Add your missing details →</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">This data will be helpful to auto-fill your job applications</p>
+            </div>
+            <div className="relative w-16 h-16 flex items-center justify-center">
+               <svg className="w-full h-full transform -rotate-90">
+                 <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-gray-200 dark:text-gray-700" />
+                 <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="4" fill="transparent" strokeDasharray="175" strokeDashoffset="35" className="text-blue-500" />
+               </svg>
+               <span className="absolute font-bold text-sm">80%</span>
+            </div>
+          </div>
+
+          {/* 2. Badges Section */}
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
+            <h3 className="font-bold text-sm mb-6 flex items-center gap-2 text-gray-400 uppercase tracking-widest text-[11px]">
+              🏅 My Badges
+            </h3>
+            <div className="flex flex-wrap gap-8 ml-4">
+              <div className="flex flex-col items-center group cursor-pointer">
+                <div className="w-20 h-24 bg-[#f48fb1] flex flex-col items-center justify-center text-black font-bold shadow-xl transition-transform group-hover:scale-110" style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}>
+                   <span className="text-2xl">🐍</span>
+                   <span className="text-[9px] mt-1 uppercase tracking-tighter">Python</span>
+                </div>
+              </div>
+              <div className="flex flex-col items-center group cursor-pointer">
+                <div className="w-20 h-24 bg-[#ffca28] flex flex-col items-center justify-center text-black font-bold shadow-xl transition-transform group-hover:scale-110" style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}>
+                   <span className="text-2xl font-black">C</span>
+                   <div className="flex gap-0.5 mt-1 text-blue-900 text-[8px]">★★★★★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Education Section */}
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
+            <h3 className="font-bold text-sm mb-6 flex justify-between items-center">
+              <span>🎓 Education</span>
+              <span className="text-blue-600 dark:text-blue-500 text-xs cursor-pointer hover:underline">+ Add Education</span>
+            </h3>
+            <div className="border-l-2 border-gray-200 dark:border-gray-700 pl-5 space-y-2">
+              <h4 className="font-bold text-sm text-gray-800 dark:text-white">Vignan's Institute of Management and Technology for Women</h4>
+              <p className="text-xs text-gray-500 dark:text-gray-400">B.Tech, CSE • 2023 - Present • CGPA: 8.5</p>
+            </div>
+          </div>
+
+          {/* 4. Links Section */}
+          <div className="bg-white dark:bg-[#1c2635] p-6 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm">
+            <h3 className="font-bold text-sm mb-4">🔗 Links</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-[#0e141e] rounded-md border border-gray-200 dark:border-gray-800 hover:border-blue-500 transition-colors">
+                <span className="p-1.5 bg-blue-700 rounded text-white font-bold text-[10px] w-6 text-center">in</span>
+                <a href="#" className="text-blue-600 dark:text-blue-400 text-xs truncate hover:underline">linkedin.com/in/{name.replace(/\s+/g, '-').toLowerCase()}</a>
+              </div>
+              <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-[#0e141e] rounded-md border border-gray-200 dark:border-gray-800 hover:border-gray-400 transition-colors">
+                <span className="p-1.5 bg-gray-700 rounded text-white font-bold text-[10px] w-6 text-center">Git</span>
+                <a href="#" className="text-blue-600 dark:text-blue-400 text-xs truncate hover:underline">github.com/{name.replace(/\s+/g, '').toLowerCase()}</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default StudentProfile;
+</file>
+
+<file path="src/components/SubmissionsPage.jsx">
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { StudentNavbar } from "../components";
+import styles from "../styles";
+
+const SubmissionsPage = () => {
+  const [submissions, setSubmissions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  // Get real data from localStorage
+  const userName = localStorage.getItem("userName") || "Student";
+  const userEmail = localStorage.getItem("userEmail"); 
+
+  useEffect(() => {
+    const fetchSubmissions = async () => {
+      // Safety check: if no email, don't call the API
+      if (!userEmail) {
+        console.error("No user email found in localStorage");
+        setLoading(false);
+        return;
+      }
+
+      try {
+        // Using the dynamic email-based route we added to server.js
+        const res = await axios.get(`http://localhost:3001/api/student-submissions/${userEmail}`);
+        setSubmissions(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching data:", err);
+        setLoading(false);
+      }
+    };
+
+    fetchSubmissions();
+  }, [userEmail]);
+
+  return (
+    /* 1. Wrapper: Handles background and base text colors for the whole page */
+    <div className="bg-white dark:bg-[#0e141e] min-h-screen text-gray-900 dark:text-white font-poppins transition-colors duration-300">
+      <StudentNavbar userName={userName} />
+
+      <div className={`${styles.paddingX} ${styles.flexCenter} mt-10`}>
+        <div className={styles.boxWidth}>
+          <header className="mb-8">
+            <h1 className="text-3xl font-bold">Your Submissions</h1>
+            <p className="text-gray-500 dark:text-gray-400 mt-2">
+              Track your assessment history and plagiarism reports.
+            </p>
+          </header>
+
+          {/* 2. Table Container: Adaptive background and border */}
+          <div className="bg-gray-50 dark:bg-[#1c2635] rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden shadow-xl">
+            {loading ? (
+              <div className="p-10 text-center text-gray-500">Loading your history...</div>
+            ) : (
+              <table className="w-full text-left">
+                {/* 3. Table Header: Slight variation for contrast */}
+                <thead className="bg-gray-200 dark:bg-[#2b3544] text-gray-600 dark:text-[#b7bcbe] text-xs uppercase tracking-widest">
+                  <tr>
+                    <th className="px-6 py-4 font-semibold">Test Name</th>
+                    <th className="px-6 py-4 font-semibold">Date</th>
+                    <th className="px-6 py-4 font-semibold">Similarity Score</th>
+                    <th className="px-6 py-4 font-semibold">Status</th>
+                  </tr>
+                </thead>
+                
+                {/* 4. Table Body: Dividing lines adapt to dark mode */}
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
+                  {submissions.length > 0 ? (
+                    submissions.map((sub, index) => (
+                      <tr 
+                        key={index} 
+                        className="hover:bg-gray-100 dark:hover:bg-[#252e3b] transition-colors cursor-pointer group"
+                      >
+                        <td className="px-6 py-4 font-mono text-green-600 dark:text-green-400 font-semibold">
+                          {sub.language}
+                        </td>
+                        <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                          {new Date(sub.created_at).toLocaleDateString()}
+                        </td>
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-2">
+                            <div className="w-24 bg-gray-300 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+                              <div 
+                                className={`h-full ${sub.similarity_score > 50 ? 'bg-red-500' : 'bg-green-500'}`} 
+                                style={{ width: `${sub.similarity_score}%` }}
+                              />
+                            </div>
+                            <span className="text-sm font-medium">{sub.similarity_score}%</span>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
+                          {/* 5. Status Badges: Using translucent colors for better readability */}
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase ${
+                            sub.similarity_score < 30 
+                              ? "bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300" 
+                              : "bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300"
+                          }`}>
+                            {sub.similarity_score < 30 ? "Passed" : "Flagged"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="4" className="px-6 py-10 text-center text-gray-400">
+                        No submissions found yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SubmissionsPage;
+</file>
+
+<file path="src/components/SubmissionsTable.jsx">
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+const SubmissionsTable = ({ testID }) => {
+  const [submissions, setSubmissions] = useState([]);
+
+  useEffect(() => {
+    const fetchSubmissions = async () => {
+      try {
+        const res = await axios.get(`http://localhost:3001/api/contest-reports/${testID}`);
+        setSubmissions(res.data);
+      } catch (err) {
+        console.error("Error fetching submissions:", err);
+      }
+    };
+    if (testID) fetchSubmissions();
+  }, [testID]);
+
+  return (
+    <div className="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl border">
+      <table className="w-full text-left border-collapse">
+        <thead className="bg-gray-50 dark:bg-gray-700 text-gray-500 uppercase text-xs font-bold">
+          <tr>
+            <th className="p-4">Student Name</th>
+            <th className="p-4">Similarity Score</th>
+            <th className="p-4">Status</th>
+            <th className="p-4">Action</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y dark:divide-gray-700">
+          {submissions.map((sub) => (
+            <tr key={sub.submissionID} className="dark:text-gray-300">
+              <td className="p-4 font-medium">{sub.first_name} {sub.last_name}</td>
+              <td className="p-4">
+                <span className={`font-bold ${sub.similarityScore > 0.3 ? 'text-red-500' : 'text-green-600'}`}>
+                  {Math.round(sub.similarityScore * 100)}%
+                </span>
+              </td>
+              <td className="p-4">
+                <span className="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-700 font-bold">
+                  {sub.status}
+                </span>
+              </td>
+              <td className="p-4 text-blue-600 hover:underline cursor-pointer font-semibold">
+                Review Code
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default SubmissionsTable;
+</file>
+
+<file path="src/components/SwiperCard.jsx">
+import React, { useState } from "react";
+import { carouselData } from "../constants";
+import SwipeableViews from "react-swipeable-views";
+import styles from "../styles";
+
+const SwiperCard = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleSwipeChange = (index) => {
+    setActiveIndex(index);
+  };
+
+  return (
+    <div className="flex justify-center items-center sm:w-[40%] w-[90%] sm:h-[70%]  bg-slate-100 relative sm:mx-10 mx-5 sm:p-8 p-5 rounded-xl">
+      <SwipeableViews
+        index={activeIndex}
+        onChangeIndex={handleSwipeChange}
+        enableMouseEvents
+        resistance
+        style={{ width: "100%" }}
+      >
+        {carouselData.map((data) => {
+          return (
+            <div
+              key={data.id}
+              className="rounded-md flex flex-col items-center gap-5  slide w-[100%]"
+            >
+              <img src={data.img} alt="Image" className="w-[70px] h-[70px]" />
+              <p className={`${styles.paragraph} mb-10`}>{data.text}</p>
+            </div>
+          );
+        })}
+      </SwipeableViews>
+
+      <span className="indicators mt-10">
+        {carouselData.map((_, index) => {
+          return (
+            <button
+              key={index}
+              onClick={() => setActiveIndex(index)}
+              className={`indicator ${activeIndex === index ? "active" : ""}`}
+            ></button>
+          );
+        })}
+      </span>
+    </div>
+  );
+};
+
+export default SwiperCard;
+</file>
+
+<file path="src/components/TestPage.jsx">
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import Editor from "@monaco-editor/react";
+import StudentNavbar from "./StudentNavbar";
+import axios from "axios";
+
+const TestPage = () => {
+  const { contestId } = useParams();
+  const navigate = useNavigate();
+  
+  const [questions, setQuestions] = useState([]); 
+  const [currentIndex, setCurrentIndex] = useState(0); 
+  const [allCodes, setAllCodes] = useState({}); 
+  const [timeLeft, setTimeLeft] = useState(0);
+  const [results, setResults] = useState(null);
+  const [isRunning, setIsRunning] = useState(false);
+
+  // 1. Fetch Questions and Initialize State
+  useEffect(() => {
+    const fetchAllData = async () => {
+      try {
+        const res = await axios.get(`http://localhost:3001/api/contests/${contestId}/questions`);
+        if (res.data.length > 0) {
+          setQuestions(res.data);
+          // Assuming duration is provided in the first question or contest object
+          setTimeLeft(res.data[0].duration * 60); 
+
+          const initialCodes = {};
+          res.data.forEach(q => {
+            initialCodes[q.questionID] = "# Write your Python solution here\n";
+          });
+          setAllCodes(initialCodes);
+        }
+      } catch (err) {
+        console.error("Error fetching contest questions:", err);
+      }
+    };
+    fetchAllData();
+  }, [contestId]);
+
+  // 2. Timer Logic (Missing from your snippet)
+  useEffect(() => {
+    if (timeLeft > 0) {
+      const timer = setInterval(() => setTimeLeft(prev => prev - 1), 1000);
+      return () => clearInterval(timer);
+    } else if (timeLeft === 0 && questions.length > 0) {
+      handleFinalSubmit(true); // Auto-submit when time hits zero
+    }
+  }, [timeLeft, questions]);
+
+  const currentQuestion = questions[currentIndex];
+
+  const handleEditorChange = (value) => {
+    setAllCodes(prev => ({
+      ...prev,
+      [currentQuestion.questionID]: value
+    }));
+  };
+
+  // 3. Run Samples Logic
+  const handleRunCode = async () => {
+    setIsRunning(true);
+    setResults(null);
+    try {
+      const res = await axios.post("http://localhost:3001/api/submit-solution", { 
+        questionId: currentQuestion.questionID, 
+        studentCode: allCodes[currentQuestion.questionID] 
+      });
+      setResults(res.data.results); 
+    } catch (err) {
+      alert("Execution error. Check server.");
+    } finally {
+      setIsRunning(false);
+    }
+  };
+
+  // 4. Final Submission Logic (Missing from your snippet)
+  const handleFinalSubmit = async (isAuto = false) => {
+    if (!isAuto && !window.confirm("Are you sure you want to submit the entire test?")) return;
+
+    try {
+      await axios.post("http://localhost:3001/api/final-submission", { 
+        contestId,
+        email: localStorage.getItem("userEmail"),
+        submissions: allCodes 
+      });
+      alert("Test submitted successfully!");
+      navigate("/student-dashboard");
+    } catch (err) {
+      alert("Submission failed. Please check your connection.");
+    }
+  };
+
+  if (questions.length === 0) {
+    return (
+      <div className="h-screen bg-[#0e141e] text-white flex items-center justify-center font-mono">
+        Loading Questions...
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-screen flex flex-col bg-[#0e141e] text-white overflow-hidden font-sans">
+      <StudentNavbar />
+      
+      {/* Top Bar: Tabs and Timer */}
+      <div className="flex justify-between items-center px-6 py-2 bg-[#1c2635] border-b border-gray-800">
+        <div className="flex gap-2">
+          {questions.map((q, idx) => (
+            <button
+              key={q.questionID}
+              onClick={() => { setCurrentIndex(idx); setResults(null); }}
+              className={`px-4 py-1 rounded text-sm font-bold transition-all ${
+                currentIndex === idx ? 'bg-blue-600 shadow-lg' : 'bg-gray-700 hover:bg-gray-600'
+              }`}
+            >
+              Q{idx + 1}
+            </button>
+          ))}
+        </div>
+        
+        <div className="flex items-center gap-6">
+          <div className={`text-xl font-mono font-bold px-4 py-1 rounded border border-gray-700 ${timeLeft < 60 ? 'text-red-500 animate-pulse' : 'text-green-500'}`}>
+            {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
+          </div>
+          <button 
+            onClick={() => handleFinalSubmit(false)} 
+            className="bg-green-600 px-6 py-2 rounded font-bold hover:bg-green-700 transition-all shadow-md"
+          >
+            Finish & Submit
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-1 overflow-hidden">
+        {/* Left Side: Question Details */}
+        <div className="w-1/3 p-6 overflow-y-auto border-r border-gray-800 bg-[#0e141e] scrollbar-thin">
+          <h2 className="text-2xl font-bold mb-4 text-blue-400 border-b border-gray-800 pb-2">{currentQuestion.title}</h2>
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-gray-500 uppercase text-xs font-bold mb-2 tracking-widest">Problem Statement</h3>
+              <p className="text-sm leading-relaxed text-gray-300 whitespace-pre-line">{currentQuestion.problem_statement}</p>
+            </section>
+            
+            <section>
+              <h3 className="text-gray-500 uppercase text-xs font-bold mb-2 tracking-widest">Constraints</h3>
+              <pre className="text-xs text-yellow-500 font-mono italic bg-gray-900/50 p-2 rounded">{currentQuestion.constraints || "No specific constraints."}</pre>
+            </section>
+
+            <div className="grid grid-cols-1 gap-4 mt-4">
+              <div className="bg-black/40 p-3 rounded border border-gray-800">
+                <h3 className="text-gray-500 uppercase text-[10px] font-bold mb-2 tracking-widest">Sample Input</h3>
+                <pre className="text-green-400 text-xs font-mono">{currentQuestion.sample_input}</pre>
+              </div>
+              <div className="bg-black/40 p-3 rounded border border-gray-800">
+                <h3 className="text-gray-500 uppercase text-[10px] font-bold mb-2 tracking-widest">Sample Output</h3>
+                <pre className="text-blue-400 text-xs font-mono">{currentQuestion.sample_output}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: Editor and Results */}
+        <div className="flex-1 flex flex-col relative">
+          <div className="flex-1">
+            <Editor
+              height="100%"
+              theme="vs-dark"
+              defaultLanguage="python"
+              value={allCodes[currentQuestion.questionID] || ""}
+              onChange={handleEditorChange}
+              options={{ fontSize: 16, minimap: { enabled: false }, padding: { top: 20 } }}
+            />
+          </div>
+
+          <div className="absolute bottom-6 right-8 z-10">
+            <button 
+              onClick={handleRunCode} 
+              disabled={isRunning}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold shadow-2xl transition-all active:scale-95"
+            >
+              {isRunning ? "Running..." : "Run Code"}
+            </button>
+          </div>
+
+          {/* Results Modal/Overlay at Bottom */}
+          {results && (
+            <div className="h-1/3 bg-[#151b24] border-t-2 border-blue-900 p-5 overflow-y-auto">
+              <div className="flex justify-between items-center mb-4">
+                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Test Results</h4>
+                <button onClick={() => setResults(null)} className="text-gray-500 hover:text-white">✕</button>
+              </div>
+              {results.map((res, i) => (
+                <div key={i} className="mb-4 p-4 bg-[#1c2635] rounded-lg border border-gray-700">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className={`px-2 py-1 rounded text-[10px] font-black uppercase ${res.status === 'Passed' ? 'bg-green-900 text-green-400' : 'bg-red-900 text-red-400'}`}>
+                      {res.status}
+                    </span>
+                    <span className="text-sm font-bold">Sample Case {i + 1}</span>
+                  </div>
+                  {res.status === 'Failed' && (
+                    <div className="grid grid-cols-2 gap-4 mt-2">
+                      <div>
+                        <p className="text-[10px] text-gray-500 font-bold uppercase">Your Output</p>
+                        <pre className="bg-black p-2 rounded text-red-400 text-xs">{res.userOutput || "None"}</pre>
+                      </div>
+                      <div>
+                        <p className="text-[10px] text-gray-500 font-bold uppercase">Expected Output</p>
+                        <pre className="bg-black p-2 rounded text-green-400 text-xs">{res.expected}</pre>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TestPage;
+</file>
+
+<file path="src/constants/index.js">
+import {
+  binarytree,
+  contenders,
+  code_1,
+  ubs,
+  vmware,
+  vanguard,
+  facebook,
+  linkedin2,
+  instagram,
+  twitter,
+} from "../assets";
+
+export const NavLinks = [
+  {
+    id: 1,
+    title: "Products",
+  },
+  {
+    id: 2,
+    title: "Resources",
+  },
+  {
+    id: 3,
+    title: "Solutions",
+  },
+  {
+    id: 4,
+    title: "Pricing",
+  },
+  {
+    id: 5,
+    title: "For candidates",
+  },
+  {
+    id: 6,
+    title: "Request demo",
+  },
+];
+
+export const bodyContents = [
+  {
+    id: 1,
+    heading: "Leave the binary tree behind.",
+    para: "Build coding questions using our library of dev-friendly content that challenges them to solve the problems they’d actually tackle on the job.",
+    btn: "Start free trial",
+    img: binarytree,
+  },
+  {
+    id: 2,
+    heading: "Focus on what really matters: the code.",
+    para: "Build skills-based coding tests with tech problems a developer would encounter on the job — and hire the team behind your next big idea.",
+    btn: "Request a demo",
+    img: code_1,
+  },
+  {
+    id: 3,
+    heading: "Identify top contenders",
+    para: "Identify top contenders and invite them to meet your team using data-driven decisions that help level the playing field for developers everywhere.",
+    btn: "Learn more",
+    img: contenders,
+  },
+];
+
+export const carouselData = [
+  {
+    id: 1,
+    img: ubs,
+    text: "We are discovering new ways of attracting candidates to the organization. By using the HackerRank, we are improving the tech images of UBS ",
+  },
+  {
+    id: 2,
+    img: vmware,
+    text: "HackerRank has actually allowed as to look for diamonds in the rough that our didn't give us the time or resource to look for.  ",
+  },
+  {
+    id: 3,
+    img: vanguard,
+    text: "HackerRank is a critical piece of our candidates experience and hitting the right tone is just as important as identifying good candidates.  ",
+  },
+];
+
+export const FooterLinks = [
+  {
+    id: 1,
+    title: "PRODUCTS",
+    links: [
+      "Screen",
+      "Interview",
+      "Certified Assessments",
+      "Plagiarism Detection",
+      "HackerRank AI",
+    ],
+  },
+  {
+    id: 2,
+    title: "SOLUTIONS",
+    links: [
+      " Enterprise Technical Hiring",
+      "Remote Hiring",
+      "University Recruiting",
+      "Diversity & Inclusion",
+      "Professional Hiring",
+      "Professional Services",
+    ],
+  },
+  {
+    id: 3,
+    title: "Resources",
+    links: [
+      "Blog",
+      "Customer Stories",
+      "Developer Skills Reports",
+      "Events and Webinars",
+      "Roles Directory",
+      "Hiring Guides",
+      "What’s New",
+    ],
+  },
+  {
+    id: 4,
+    title: "About us",
+    links: [
+      "Careers",
+      "Our Team",
+      "Newsroom",
+      "Security and Compliance",
+      "Status",
+      "Partners",
+      "Integrations",
+    ],
+  },
+  {
+    id: 4,
+    title: "Get Started",
+    links: [
+      "Pricing",
+      "Request Demo",
+      "Free Trial",
+      "Contact Us",
+      "Product Support",
+      "For Developers",
+    ],
+  },
+];
+
+export const socialMedia = [
+  {
+    id: "social-media-1",
+    icon: instagram,
+    link: "https://www.instagram.com/",
+  },
+  {
+    id: "social-media-2",
+    icon: facebook,
+    link: "https://www.facebook.com/",
+  },
+  {
+    id: "social-media-3",
+    icon: twitter,
+    link: "https://www.twitter.com/",
+  },
+  {
+    id: "social-media-4",
+    icon: linkedin2,
+    link: "https://www.linkedin.com/",
+  },
+];
+</file>
+
+<file path="src/DarkModeContext.jsx">
+import React, { createContext, useContext, useState, useEffect } from "react";
+
+const DarkModeContext = createContext();
+
+export const DarkModeProvider = ({ children }) => {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    // Check localStorage safely
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme === "dark" || (!savedTheme && true); 
+  });
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (isDarkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [isDarkMode]);
+
+  return (
+    <DarkModeContext.Provider value={{ isDarkMode, setIsDarkMode }}>
+      {children}
+    </DarkModeContext.Provider>
+  );
+};
+
+export const useDarkMode = () => {
+  const context = useContext(DarkModeContext);
+  if (!context) {
+    throw new Error("useDarkMode must be used within a DarkModeProvider");
+  }
+  return context;
+};
+</file>
+
+<file path="src/index.css">
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Gradients  */
+.blue__gradient {
+  background: linear-gradient(90deg, #151dfa 0%, #8194d5 100%);
+  filter: blur(900px);
+}
+
+.green__gradient {
+  background: linear-gradient(180deg, #0af664 0%, #05f921 100%);
+  filter: blur(900px);
+}
+
+/* carousel */
+
+.slide {
+  box-shadow: 0px ppx 7px #666;
+}
+.indicators {
+  display: flex;
+  gap: 2rem;
+  position: absolute;
+  bottom: 1rem;
+}
+
+.indicator {
+  background-color: rgb(198, 193, 193);
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 100%;
+  border: none;
+  outline: none;
+  box-shadow: 0px 0px 5px #555;
+}
+
+.indicator.active {
+  background-color: #05f053;
+  height: 0.65rem;
+  width: 0.65rem;
+}
+
+.clip-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.dark body {
+  background-color: #0e141e;
+}
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+</file>
+
+<file path="src/pages/TestReports.jsx">
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import axios from "axios";
+
+const TestReports = () => {
+  const { testID } = useParams();
+  const [reports, setReports] = useState([]);
+
+  useEffect(() => {
+    const fetchReports = async () => {
+      const res = await axios.get(`http://localhost:3001/api/test-submissions/${testID}`);
+      setReports(res.data);
+    };
+    fetchReports();
+  }, [testID]);
+
+  return (
+    <div className="p-10 bg-[#0e141e] min-h-screen text-white">
+      <h1 className="text-2xl font-bold mb-6 text-green-400">Plagiarism Audit: Test #{testID}</h1>
+      <table className="w-full border-collapse bg-[#1c2635] rounded-lg">
+        <thead>
+          <tr className="border-b border-gray-700 text-left text-gray-400">
+            <th className="p-4">Student</th>
+            <th className="p-4">Similarity Score</th>
+            <th className="p-4">AI Detection</th>
+            <th className="p-4">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {reports.map((r) => (
+            <tr key={r.submissionID} className="border-b border-gray-800 hover:bg-gray-800 transition">
+              <td className="p-4">{r.first_name} {r.last_name}</td>
+              <td className="p-4 font-mono">{r.similarityScore}%</td>
+              <td className="p-4">{r.ai_confidence}%</td>
+              <td className="p-4">
+                <span className={`px-2 py-1 rounded text-xs ${r.status === 'Flagged' ? 'bg-red-900 text-red-200' : 'bg-green-900 text-green-200'}`}>
+                  {r.status}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default TestReports;
+</file>
+
+<file path="src/styles.js">
+// grouping common styles into a single variable. tailwind CSS
+
+const styles = {
+  boxWidth: "xl:max-w-[1280px] w-full",
+
+  heading2:
+    "font-poppins sm:font-bold font-semibold sm:text-[65px] text-[30px] sm:text-center text-start text-primary xs:leading-[76.8px] leading-[40.8px] w-full sm:px-0 px-3",
+  heading3:
+    "font-poppins sm:font-medium sm:font-normal font-semibold sm:text-[50px] sm:text-center text-start text-[30px] xs:leading-[76.8px] leading-[40.8px] w-full sm:px-0 px-3",
+  heading3_start:
+    "font-poppins sm:font-medium font-normal sm:text-[50px]  text-start text-[30px] xs:leading-[76.8px] leading-[40.8px] w-full sm:px-0",
+  heading4:
+    "font-poppins sm:font-medium font-normal sm:text-[40px] text-center text-[25px] sm:text-center text-start xs:leading-[56.8px] leading-12 w-full",
+  heading4_start:
+    "font-poppins sm:font-medium font-normal sm:text-[40px] text-center text-[25px] text-start xs:leading-[56.8px] leading-12 w-full",
+  heading5_start:
+    "font-poppins sm:font-medium font-normal sm:text-[30px] text-center text-[20px] text-start xs:leading-[56.8px] leading-2 w-full",
+  paragraph:
+    "font-poppins font-normal text-slate-700 text-[18px] sm:text-center text-start leading-[30.8px] sm:px-0 px-3",
+  paragraph_start:
+    "font-poppins font-normal text-slate-700 text-[18px]  text-start leading-[30.8px]",
+
+  flexCenter: "flex justify-center sm:items-center items-start",
+  flexStart: "flex justify-center items-start",
+
+  paddingX: "sm:px-12 px-6",
+  paddingY: "sm:py-10 py-6",
+  padding: "sm:px-16 px-6 sm:py-12 py-4",
+
+  marginX: "sm:mx-16 mx-6",
+  marginY: "sm:my-6 my-4",
+};
+
+export const layout = {
+  section: `flex md:flex-row flex-col ${styles.paddingY}`,
+  sectionReverse: `flex md:flex-row flex-col-reverse ${styles.paddingY}`,
+
+  sectionImgReverse: `flex-1 flex ${styles.flexCenter} md:mr-10 mr-0 md:mt-0 mt-10 relative`,
+  sectionImg: `flex-1 flex ${styles.flexCenter} md:ml-10 ml-0 md:mt-0 mt-10 relative`,
+
+  sectionInfo: `flex-1 ${styles.flexStart} flex-col`,
+};
+
+export default styles;
+</file>
+
+<file path="tailwind.config.js">
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  // ADD THIS LINE BELOW 👇
+  darkMode: "class", 
+  
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  mode: "jit",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#00040f",
+        secondary: "#00f6ff",
+        dimWhite: "rgba(255, 255, 255, 0.7)",
+        dimBlue: "rgba(9, 151, 124, 0.7)",
+      },
+      fontFamily: {
+        poppins: ["Poppins", "sans-serif"],
+      },
+    },
+    screens: {
+      xs: "480px",
+      ss: "620px",
+      sm: "768px",
+      md: "1060px",
+      lg: "1200px",
+      xl: "1700px",
+    },
+  },
+  plugins: [],
+};
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>
